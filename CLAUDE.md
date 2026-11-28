@@ -410,7 +410,7 @@ prioridad: alta
 |---|---|---|---|---|
 | **Líder** | `sinaloa10` | _pendiente_ | ✅ confirmado | **Encargado técnico de todo el proyecto y alineador del producto** (§10.1): dueño de la arquitectura, de los contratos de §7 y de `main`; revisa y aprueba los PRs; decide cualquier cambio de producto; vigila los hitos. **Trabajo propuesto tras el replanteo (15:40):** el **motor** (`motor/`: señales, herramientas, agente, esquema, cli). |
 | **A** | `jc7c6j4vyc-stack` (dueño del repo) | Omar Chacón | ✅ confirmado | **Prio 1:** Next.js + deploy en Vercel ya (tiene acceso al repo para conectarlo). Luego la **ventana**: lectura de `estado/analisis.json`, tarjetas, "evidencia revisada", botones "Actualizar" y "Analizar ahora" (`api/analisis` llamando al motor). Al final: video. *Reasignado tras el replanteo de las 15:40: `senales.ts` y `si.ts` pasan al motor (Líder). Confirmar con Omar.* |
-| **B** | `4radM` | _pendiente_ | ❌ pendiente | **Prio 2:** repo demo `basilick-demo` (script de historial, ramas, commits fechados con diffs con sentido, los 6 casos), `respaldo/`. Luego **Prio 4:** `plantilla/` (skills `reportar` y `mi-trabajo`, workflow de la Action) instalada en el repo demo, y el ciclo completo. Además: README con diagrama, párrafo, chequeo R2. |
+| **B** | `4radM` | 4radM | ✅ confirmado | README, párrafo de entrega, chequeo R2 y pruebas del ciclo de coordinación. |
 
 Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como prefijo).
 
