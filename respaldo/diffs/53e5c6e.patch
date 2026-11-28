@@ -1,0 +1,17 @@
+commit 53e5c6e
+Autor: Carla Méndez
+Fecha: 2026-11-24T13:15:00-06:00
+
+    componente Tabla
+
+---
+ src/ui/Tabla.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/ui/Tabla.tsx b/src/ui/Tabla.tsx
+new file mode 100644
+index 0000000..3ed6752
+--- /dev/null
++++ b/src/ui/Tabla.tsx
+@@ -0,0 +1 @@
++export const Tabla = ({ filas }) => <table>{filas}</table>;

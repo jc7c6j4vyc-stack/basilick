@@ -1,0 +1,17 @@
+commit 3f2a8eb
+Autor: Carla Méndez
+Fecha: 2026-11-25T11:20:00-06:00
+
+    orden por columna en Tabla
+
+---
+ src/ui/Tabla.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/ui/Tabla.tsx b/src/ui/Tabla.tsx
+index 3ed6752..5604f09 100644
+--- a/src/ui/Tabla.tsx
++++ b/src/ui/Tabla.tsx
+@@ -1 +1,2 @@
+ export const Tabla = ({ filas }) => <table>{filas}</table>;
++// ordenar por columna

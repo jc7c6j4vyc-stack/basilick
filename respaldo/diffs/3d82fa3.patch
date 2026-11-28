@@ -1,0 +1,20 @@
+commit 3d82fa3
+Autor: Luis Ramírez
+Fecha: 2026-11-17T10:30:00-06:00
+
+    contrato OpenAPI de cobros
+
+---
+ src/api/openapi.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/api/openapi.yaml b/src/api/openapi.yaml
+new file mode 100644
+index 0000000..9162ea2
+--- /dev/null
++++ b/src/api/openapi.yaml
+@@ -0,0 +1,4 @@
++openapi: 3.1.0
++info: { title: API de pagos Ruta Norte, version: 0.1.0 }
++paths:
++  /cobros: { post: { summary: Crear cobro de un envío } }

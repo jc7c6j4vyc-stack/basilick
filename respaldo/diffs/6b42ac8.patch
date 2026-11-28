@@ -1,0 +1,17 @@
+commit 6b42ac8
+Autor: Ana Torres
+Fecha: 2026-11-21T16:45:00-06:00
+
+    lista de envíos por pagar
+
+---
+ src/web/pagos/ListaEnvios.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/web/pagos/ListaEnvios.tsx b/src/web/pagos/ListaEnvios.tsx
+new file mode 100644
+index 0000000..4dab5e6
+--- /dev/null
++++ b/src/web/pagos/ListaEnvios.tsx
+@@ -0,0 +1 @@
++export function ListaEnvios({ envios }) { return <ul>{envios.map(e => <li key={e.id}>{e.guia}</li>)}</ul>; }

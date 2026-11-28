@@ -1,0 +1,20 @@
+commit 7650332
+Autor: Carla Méndez
+Fecha: 2026-11-16T16:20:00-06:00
+
+    wireframes de las pantallas de pagos
+
+---
+ docs/diseno-pagos.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/docs/diseno-pagos.md b/docs/diseno-pagos.md
+new file mode 100644
+index 0000000..e94c7cd
+--- /dev/null
++++ b/docs/diseno-pagos.md
+@@ -0,0 +1,4 @@
++# Pantallas de pagos
++1. Lista de envíos por pagar.
++2. Formulario de pago con tarjeta.
++3. Confirmación y descarga de factura.

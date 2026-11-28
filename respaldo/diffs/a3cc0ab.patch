@@ -1,0 +1,17 @@
+commit a3cc0ab
+Autor: Ana Torres
+Fecha: 2026-11-22T13:20:00-06:00
+
+    total a pagar en la lista de envíos
+
+---
+ src/web/pagos/ListaEnvios.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/web/pagos/ListaEnvios.tsx b/src/web/pagos/ListaEnvios.tsx
+index 4dab5e6..7b8c4ba 100644
+--- a/src/web/pagos/ListaEnvios.tsx
++++ b/src/web/pagos/ListaEnvios.tsx
+@@ -1 +1,2 @@
+ export function ListaEnvios({ envios }) { return <ul>{envios.map(e => <li key={e.id}>{e.guia}</li>)}</ul>; }
++export const total = (envios) => envios.reduce((s, e) => s + e.monto, 0);

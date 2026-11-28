@@ -1,0 +1,17 @@
+commit 8588a66
+Autor: Ana Torres
+Fecha: 2026-11-23T16:20:00-06:00
+
+    formulario de pago sin conectar (espera la API de pagos)
+
+---
+ src/web/pagos/FormularioPago.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/web/pagos/FormularioPago.tsx b/src/web/pagos/FormularioPago.tsx
+new file mode 100644
+index 0000000..ab3260c
+--- /dev/null
++++ b/src/web/pagos/FormularioPago.tsx
+@@ -0,0 +1 @@
++export function FormularioPago() { return <button disabled>Pagar</button>; } // espera POST /cobros de la API

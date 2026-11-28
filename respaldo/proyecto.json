@@ -1,26 +1,27 @@
 {
   "proyecto": {
-    "id": "tiendita-dona-lupe",
-    "nombre": "App de pedidos — Tiendita Doña Lupe",
-    "agencia": "Agencia Nopal",
-    "meta": "Que los clientes del barrio pidan por web y la tienda vea los pedidos en una sola pantalla.",
+    "id": "portal-pagos-ruta-norte",
+    "nombre": "Sprint: pagos y facturación del portal de clientes",
+    "agencia": "Mezquite Software",
+    "cliente": "Ruta Norte Logística",
+    "meta": "Que los clientes de Ruta Norte paguen sus envíos y descarguen su factura desde el portal.",
     "fecha_inicio": "2026-11-16",
     "fecha_entrega": "2026-12-11"
   },
   "fases": [
-    { "id": "f1", "nombre": "Descubrimiento", "fecha_limite": "2026-11-18", "compuerta": "Doña Lupe aprueba el flujo de pedido y el modelo de datos." },
-    { "id": "f2", "nombre": "Construcción", "fecha_limite": "2026-12-04", "compuerta": "Un cliente hace un pedido de punta a punta en pruebas." },
-    { "id": "f3", "nombre": "Lanzamiento", "fecha_limite": "2026-12-11", "compuerta": "La tienda recibe pedidos reales 3 días sin incidentes." }
+    { "id": "f1", "nombre": "Diseño técnico", "fecha_limite": "2026-11-18", "compuerta": "El cliente aprueba el contrato de la API y los diseños de las pantallas." },
+    { "id": "f2", "nombre": "Construcción", "fecha_limite": "2026-12-04", "compuerta": "Un cliente paga un envío y descarga su factura de punta a punta en staging (fecha comprometida con Ruta Norte)." },
+    { "id": "f3", "nombre": "QA y entrega", "fecha_limite": "2026-12-11", "compuerta": "QA aprobado y release en producción del cliente." }
   ],
   "personas": [
     { "id": "ana", "nombre": "Ana Torres", "autor_git": "Ana Torres", "rol": "Frontend" },
     { "id": "luis", "nombre": "Luis Ramírez", "autor_git": "Luis Ramírez", "rol": "Backend" },
-    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "Diseño y catálogo" }
+    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "UI y design system" }
   ],
   "tareas": [
     {
-      "id": "t-flujo-pedido",
-      "titulo": "Flujo de pedido aprobado por Doña Lupe",
+      "id": "t-diseno-ui",
+      "titulo": "Diseño de pantallas de pagos aprobado por el cliente",
       "fase": "f1",
       "dueno": "carla",
       "fecha_limite": "2026-11-18",
@@ -28,12 +29,12 @@
       "avance": 100,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "carla/flujo", "pr": null },
+      "evidencia": { "rama": "carla/diseno-ui", "pr": null },
       "ultimo_reporte": "2026-11-27"
     },
     {
-      "id": "t-modelo-datos",
-      "titulo": "Modelo de datos de pedidos y productos",
+      "id": "t-contrato-api",
+      "titulo": "Contrato de la API de pagos (OpenAPI)",
       "fase": "f1",
       "dueno": "luis",
       "fecha_limite": "2026-11-18",
@@ -41,12 +42,12 @@
       "avance": 100,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "luis/modelo", "pr": null },
+      "evidencia": { "rama": "luis/contrato-api", "pr": null },
       "ultimo_reporte": "2026-11-27"
     },
     {
-      "id": "t-api-pedidos",
-      "titulo": "API de pedidos",
+      "id": "t-api-pagos",
+      "titulo": "API de pagos: cobros y facturas",
       "fase": "f2",
       "dueno": "luis",
       "fecha_limite": "2026-11-26",
@@ -54,12 +55,12 @@
       "avance": 50,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "luis/api-pedidos", "pr": null },
+      "evidencia": { "rama": "luis/api-pagos", "pr": null },
       "ultimo_reporte": "2026-11-27"
     },
     {
-      "id": "t-checkout",
-      "titulo": "Pantalla de carrito y checkout",
+      "id": "t-pantalla-pagos",
+      "titulo": "Pantalla de pagos del portal",
       "fase": "f2",
       "dueno": "ana",
       "fecha_limite": "2026-11-30",
@@ -67,25 +68,25 @@
       "avance": 80,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "ana/checkout", "pr": null },
+      "evidencia": { "rama": "ana/pantalla-pagos", "pr": null },
       "ultimo_reporte": "2026-11-27"
     },
     {
-      "id": "t-pago-ui",
-      "titulo": "Conectar el pago en la UI",
+      "id": "t-integracion-pagos",
+      "titulo": "Conectar el formulario de pago con la API",
       "fase": "f2",
       "dueno": "ana",
       "fecha_limite": "2026-12-02",
       "estado": "bloqueada",
       "avance": 10,
-      "bloqueada_por": ["t-api-pedidos"],
-      "nota_bloqueo": "Necesito el endpoint POST /pedidos.",
-      "evidencia": { "rama": "ana/pago-ui", "pr": null },
+      "bloqueada_por": ["t-api-pagos"],
+      "nota_bloqueo": "Necesito el endpoint POST /cobros de Luis.",
+      "evidencia": { "rama": "ana/integracion-pagos", "pr": null },
       "ultimo_reporte": "2026-11-27"
     },
     {
-      "id": "t-catalogo",
-      "titulo": "Catálogo con precios y categorías",
+      "id": "t-design-system",
+      "titulo": "Componentes del design system (tablas, formularios, estados)",
       "fase": "f2",
       "dueno": "carla",
       "fecha_limite": "2026-11-29",
@@ -93,25 +94,25 @@
       "avance": 75,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "carla/catalogo", "pr": null },
+      "evidencia": { "rama": "carla/design-system", "pr": null },
       "ultimo_reporte": "2026-11-28"
     },
     {
-      "id": "t-fotos",
-      "titulo": "Subir fotos de productos",
+      "id": "t-errores-pago",
+      "titulo": "Pantallas de error y rechazo de pago",
       "fase": "f2",
       "dueno": "carla",
       "fecha_limite": "2026-12-01",
       "estado": "bloqueada",
       "avance": 0,
-      "bloqueada_por": ["t-api-pedidos"],
-      "nota_bloqueo": "Falta el endpoint de imágenes en la API.",
-      "evidencia": { "rama": "carla/fotos", "pr": null },
+      "bloqueada_por": ["t-api-pagos"],
+      "nota_bloqueo": "Necesito los códigos de error de rechazo de la API.",
+      "evidencia": { "rama": "carla/errores-pago", "pr": null },
       "ultimo_reporte": "2026-11-28"
     },
     {
-      "id": "t-piloto",
-      "titulo": "Piloto con pedidos reales en la tienda",
+      "id": "t-qa-entrega",
+      "titulo": "QA y release del sprint al cliente",
       "fase": "f3",
       "dueno": "luis",
       "fecha_limite": "2026-12-11",
@@ -119,7 +120,7 @@
       "avance": 0,
       "bloqueada_por": [],
       "nota_bloqueo": null,
-      "evidencia": { "rama": "luis/piloto", "pr": null },
+      "evidencia": { "rama": "luis/qa-entrega", "pr": null },
       "ultimo_reporte": "2026-11-27"
     }
   ]

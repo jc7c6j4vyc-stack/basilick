@@ -1,0 +1,17 @@
+commit 07c9b74
+Autor: Carla Méndez
+Fecha: 2026-11-27T13:40:00-06:00
+
+    validación visual en Campo
+
+---
+ src/ui/Campo.tsx | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/ui/Campo.tsx b/src/ui/Campo.tsx
+index f4f892f..09b7a32 100644
+--- a/src/ui/Campo.tsx
++++ b/src/ui/Campo.tsx
+@@ -1 +1,2 @@
+ export const Campo = (p) => <input className='campo' {...p} />;
++// validación visual de errores

@@ -6,6 +6,7 @@ export interface Proyecto {
   id: string;
   nombre: string;
   agencia: string;
+  cliente?: string;
   meta: string;
   fecha_inicio: string; // AAAA-MM-DD
   fecha_entrega: string;

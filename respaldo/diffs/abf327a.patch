@@ -1,8 +1,8 @@
-commit 4eacc09
+commit abf327a
 Autor: Luis Ramírez
 Fecha: 2026-11-16T09:00:00-06:00
 
-    arranca el proyecto: plan, plantilla de repo inteligente y estructura
+    arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura
 
 ---
  .claude/skills/mi-trabajo/SKILL.md |  20 ++++++
@@ -10,18 +10,18 @@ Fecha: 2026-11-16T09:00:00-06:00
  .github/workflows/basilick.yml     |  72 +++++++++++++++++++++
  AGENTS.md                          |   5 ++
  CLAUDE.md                          |  25 ++++++++
- README.md                          |   7 +++
+ README.md                          |   7 ++
  avisos/.gitkeep                    |   0
  estado/.gitkeep                    |   0
  package.json                       |   1 +
- proyecto.json                      | 126 +++++++++++++++++++++++++++++++++++++
+ proyecto.json                      | 127 +++++++++++++++++++++++++++++++++++++
  reportes/.gitkeep                  |   0
  src/README.md                      |   1 +
- 12 files changed, 296 insertions(+)
+ 12 files changed, 297 insertions(+)
 
 diff --git a/.claude/skills/mi-trabajo/SKILL.md b/.claude/skills/mi-trabajo/SKILL.md
 new file mode 100644
-index 0000000..e28381b
+index 0000000..e837bdf
 --- /dev/null
 +++ b/.claude/skills/mi-trabajo/SKILL.md
 @@ -0,0 +1,20 @@
@@ -39,7 +39,7 @@ index 0000000..e28381b
 +   - Sus tareas en `proyecto.json` (estado, avance, fecha límite, `bloqueada_por`).
 +   - Si existe, en `estado/analisis.json`: `resumen` y lo que mencione a tu persona.
 +4. **Díselo en 3 a 5 líneas**, en este orden:
-+   - Qué cambió para ella (p. ej. "Luis terminó la API: **t-pago-ui ya no está bloqueada**").
++   - Qué cambió para ella (p. ej. "Luis terminó la API de pagos: **t-integracion-pagos ya no está bloqueada**").
 +   - Qué le está marcando el repo (incongruencias, vencimientos) y qué hacer al respecto.
 +   - Por dónde empezar hoy y por qué.
 +5. **Propón cambiarte a la rama de esa tarea** (`git checkout <evidencia.rama>`; si no existe, `git checkout -b <evidencia.rama>`), y arranca cuando acepte.
@@ -212,17 +212,17 @@ index 0000000..3b8b398
 +- Se dice "SI" o "Super Intelligence".
 diff --git a/README.md b/README.md
 new file mode 100644
-index 0000000..f45ced9
+index 0000000..45e1913
 --- /dev/null
 +++ b/README.md
 @@ -0,0 +1,7 @@
-+# Tiendita Doña Lupe · app de pedidos
++# Mezquite Software · Portal de clientes de Ruta Norte
 +
 +> **Proyecto ficticio** para la demo de [Basilick](https://github.com/jc7c6j4vyc-stack/basilick), creado el 28-nov-2026 con fechas simuladas.
 +
-+Agencia Nopal construye la app para que los clientes del barrio pidan por web y la tienda vea los pedidos en una sola pantalla.
++Mezquite Software (software factory) entrega a su cliente Ruta Norte Logística el sprint **"Pagos y facturación del portal de clientes"**, con fecha comprometida el 4-dic.
 +
-+Este es un **repositorio inteligente**: cada integrante trabaja con su SI; el repo corre su motor de SI en cada push y deja el análisis en `estado/` y los avisos en `avisos/`.
++Este es un **repositorio inteligente**: cada desarrollador trabaja con su SI; el repo corre su motor de SI en cada push y deja el análisis en `estado/` y los avisos en `avisos/`.
 diff --git a/avisos/.gitkeep b/avisos/.gitkeep
 new file mode 100644
 index 0000000..e69de29
@@ -231,40 +231,41 @@ new file mode 100644
 index 0000000..e69de29
 diff --git a/package.json b/package.json
 new file mode 100644
-index 0000000..8556251
+index 0000000..7bbaf06
 --- /dev/null
 +++ b/package.json
 @@ -0,0 +1 @@
-+{ "name": "tiendita-dona-lupe", "private": true, "version": "0.1.0" }
++{ "name": "portal-ruta-norte", "private": true, "version": "0.4.0" }
 diff --git a/proyecto.json b/proyecto.json
 new file mode 100644
-index 0000000..0aa29f4
+index 0000000..d4ab05c
 --- /dev/null
 +++ b/proyecto.json
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,127 @@
 +{
 +  "proyecto": {
-+    "id": "tiendita-dona-lupe",
-+    "nombre": "App de pedidos — Tiendita Doña Lupe",
-+    "agencia": "Agencia Nopal",
-+    "meta": "Que los clientes del barrio pidan por web y la tienda vea los pedidos en una sola pantalla.",
++    "id": "portal-pagos-ruta-norte",
++    "nombre": "Sprint: pagos y facturación del portal de clientes",
++    "agencia": "Mezquite Software",
++    "cliente": "Ruta Norte Logística",
++    "meta": "Que los clientes de Ruta Norte paguen sus envíos y descarguen su factura desde el portal.",
 +    "fecha_inicio": "2026-11-16",
 +    "fecha_entrega": "2026-12-11"
 +  },
 +  "fases": [
-+    { "id": "f1", "nombre": "Descubrimiento", "fecha_limite": "2026-11-18", "compuerta": "Doña Lupe aprueba el flujo de pedido y el modelo de datos." },
-+    { "id": "f2", "nombre": "Construcción", "fecha_limite": "2026-12-04", "compuerta": "Un cliente hace un pedido de punta a punta en pruebas." },
-+    { "id": "f3", "nombre": "Lanzamiento", "fecha_limite": "2026-12-11", "compuerta": "La tienda recibe pedidos reales 3 días sin incidentes." }
++    { "id": "f1", "nombre": "Diseño técnico", "fecha_limite": "2026-11-18", "compuerta": "El cliente aprueba el contrato de la API y los diseños de las pantallas." },
++    { "id": "f2", "nombre": "Construcción", "fecha_limite": "2026-12-04", "compuerta": "Un cliente paga un envío y descarga su factura de punta a punta en staging (fecha comprometida con Ruta Norte)." },
++    { "id": "f3", "nombre": "QA y entrega", "fecha_limite": "2026-12-11", "compuerta": "QA aprobado y release en producción del cliente." }
 +  ],
 +  "personas": [
 +    { "id": "ana", "nombre": "Ana Torres", "autor_git": "Ana Torres", "rol": "Frontend" },
 +    { "id": "luis", "nombre": "Luis Ramírez", "autor_git": "Luis Ramírez", "rol": "Backend" },
-+    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "Diseño y catálogo" }
++    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "UI y design system" }
 +  ],
 +  "tareas": [
 +    {
-+      "id": "t-flujo-pedido",
-+      "titulo": "Flujo de pedido aprobado por Doña Lupe",
++      "id": "t-diseno-ui",
++      "titulo": "Diseño de pantallas de pagos aprobado por el cliente",
 +      "fase": "f1",
 +      "dueno": "carla",
 +      "fecha_limite": "2026-11-18",
@@ -272,12 +273,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "carla/flujo", "pr": null },
++      "evidencia": { "rama": "carla/diseno-ui", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-modelo-datos",
-+      "titulo": "Modelo de datos de pedidos y productos",
++      "id": "t-contrato-api",
++      "titulo": "Contrato de la API de pagos (OpenAPI)",
 +      "fase": "f1",
 +      "dueno": "luis",
 +      "fecha_limite": "2026-11-18",
@@ -285,12 +286,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "luis/modelo", "pr": null },
++      "evidencia": { "rama": "luis/contrato-api", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-api-pedidos",
-+      "titulo": "API de pedidos",
++      "id": "t-api-pagos",
++      "titulo": "API de pagos: cobros y facturas",
 +      "fase": "f2",
 +      "dueno": "luis",
 +      "fecha_limite": "2026-11-26",
@@ -298,12 +299,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "luis/api-pedidos", "pr": null },
++      "evidencia": { "rama": "luis/api-pagos", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-checkout",
-+      "titulo": "Pantalla de carrito y checkout",
++      "id": "t-pantalla-pagos",
++      "titulo": "Pantalla de pagos del portal",
 +      "fase": "f2",
 +      "dueno": "ana",
 +      "fecha_limite": "2026-11-30",
@@ -311,12 +312,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "ana/checkout", "pr": null },
++      "evidencia": { "rama": "ana/pantalla-pagos", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-pago-ui",
-+      "titulo": "Conectar el pago en la UI",
++      "id": "t-integracion-pagos",
++      "titulo": "Conectar el formulario de pago con la API",
 +      "fase": "f2",
 +      "dueno": "ana",
 +      "fecha_limite": "2026-12-02",
@@ -324,12 +325,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "ana/pago-ui", "pr": null },
++      "evidencia": { "rama": "ana/integracion-pagos", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-catalogo",
-+      "titulo": "Catálogo con precios y categorías",
++      "id": "t-design-system",
++      "titulo": "Componentes del design system (tablas, formularios, estados)",
 +      "fase": "f2",
 +      "dueno": "carla",
 +      "fecha_limite": "2026-11-29",
@@ -337,12 +338,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "carla/catalogo", "pr": null },
++      "evidencia": { "rama": "carla/design-system", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-fotos",
-+      "titulo": "Subir fotos de productos",
++      "id": "t-errores-pago",
++      "titulo": "Pantallas de error y rechazo de pago",
 +      "fase": "f2",
 +      "dueno": "carla",
 +      "fecha_limite": "2026-12-01",
@@ -350,12 +351,12 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "carla/fotos", "pr": null },
++      "evidencia": { "rama": "carla/errores-pago", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    },
 +    {
-+      "id": "t-piloto",
-+      "titulo": "Piloto con pedidos reales en la tienda",
++      "id": "t-qa-entrega",
++      "titulo": "QA y release del sprint al cliente",
 +      "fase": "f3",
 +      "dueno": "luis",
 +      "fecha_limite": "2026-12-11",
@@ -363,7 +364,7 @@ index 0000000..0aa29f4
 +      "avance": 0,
 +      "bloqueada_por": [],
 +      "nota_bloqueo": null,
-+      "evidencia": { "rama": "luis/piloto", "pr": null },
++      "evidencia": { "rama": "luis/qa-entrega", "pr": null },
 +      "ultimo_reporte": "2026-11-16"
 +    }
 +  ]
@@ -373,8 +374,8 @@ new file mode 100644
 index 0000000..e69de29
 diff --git a/src/README.md b/src/README.md
 new file mode 100644
-index 0000000..1b469bf
+index 0000000..044a920
 --- /dev/null
 +++ b/src/README.md
 @@ -0,0 +1 @@
-+Código de la app: api/ (Luis), web/ (Ana), catalogo/ (Carla).
++Portal de clientes: api/ (Luis, backend), web/ (Ana, frontend), ui/ (Carla, design system).

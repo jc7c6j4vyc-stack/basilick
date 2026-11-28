@@ -1,54 +1,54 @@
 {
   "generado": "2026-11-28T11:05:00-06:00",
   "ramas": [
-    { "rama": "carla/flujo", "existe": true, "commits": [
-      { "sha": "3c685a5", "autor": "Carla Méndez", "fecha": "2026-11-17T12:10:00-06:00", "mensaje": "flujo de pedido aprobado por Doña Lupe" },
-      { "sha": "c33e794", "autor": "Carla Méndez", "fecha": "2026-11-16T16:20:00-06:00", "mensaje": "boceto del flujo de pedido" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "carla/diseno-ui", "existe": true, "commits": [
+      { "sha": "4d73fc1", "autor": "Carla Méndez", "fecha": "2026-11-17T12:10:00-06:00", "mensaje": "diseño de pagos aprobado por el cliente" },
+      { "sha": "7650332", "autor": "Carla Méndez", "fecha": "2026-11-16T16:20:00-06:00", "mensaje": "wireframes de las pantallas de pagos" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "luis/modelo", "existe": true, "commits": [
-      { "sha": "0319675", "autor": "Luis Ramírez", "fecha": "2026-11-18T11:45:00-06:00", "mensaje": "modelo de datos de pedidos" },
-      { "sha": "f3cec3d", "autor": "Luis Ramírez", "fecha": "2026-11-17T10:30:00-06:00", "mensaje": "modelo de datos de productos" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "luis/contrato-api", "existe": true, "commits": [
+      { "sha": "66317b8", "autor": "Luis Ramírez", "fecha": "2026-11-18T11:45:00-06:00", "mensaje": "contrato OpenAPI de facturas y estados de cobro" },
+      { "sha": "3d82fa3", "autor": "Luis Ramírez", "fecha": "2026-11-17T10:30:00-06:00", "mensaje": "contrato OpenAPI de cobros" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "luis/api-pedidos", "existe": true, "commits": [
-      { "sha": "ea463d7", "autor": "Luis Ramírez", "fecha": "2026-11-25T18:10:00-06:00", "mensaje": "valida payload de pedido (sin terminar)" },
-      { "sha": "443d5f4", "autor": "Luis Ramírez", "fecha": "2026-11-23T12:40:00-06:00", "mensaje": "agrega modelo de pedido" },
-      { "sha": "190e9bf", "autor": "Luis Ramírez", "fecha": "2026-11-21T17:30:00-06:00", "mensaje": "endpoint GET /productos" },
-      { "sha": "8cc327d", "autor": "Luis Ramírez", "fecha": "2026-11-19T10:15:00-06:00", "mensaje": "estructura inicial de la API de pedidos" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "luis/api-pagos", "existe": true, "commits": [
+      { "sha": "453540e", "autor": "Luis Ramírez", "fecha": "2026-11-25T18:10:00-06:00", "mensaje": "valida payload de cobro (sin terminar)" },
+      { "sha": "a066d6d", "autor": "Luis Ramírez", "fecha": "2026-11-23T12:40:00-06:00", "mensaje": "modelo de cobro" },
+      { "sha": "7cbff8f", "autor": "Luis Ramírez", "fecha": "2026-11-21T17:30:00-06:00", "mensaje": "endpoint GET /cobros/:id/estado" },
+      { "sha": "045f92b", "autor": "Luis Ramírez", "fecha": "2026-11-19T10:15:00-06:00", "mensaje": "estructura inicial de la API de pagos" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "ana/checkout", "existe": true, "commits": [
-      { "sha": "1230e73", "autor": "Ana Torres", "fecha": "2026-11-24T17:45:00-06:00", "mensaje": "ajusta estilos del header" },
-      { "sha": "8916cd3", "autor": "Ana Torres", "fecha": "2026-11-22T13:20:00-06:00", "mensaje": "suma de totales en el carrito" },
-      { "sha": "380c52d", "autor": "Ana Torres", "fecha": "2026-11-21T16:45:00-06:00", "mensaje": "pantalla de carrito" },
-      { "sha": "ea64647", "autor": "Ana Torres", "fecha": "2026-11-19T11:05:00-06:00", "mensaje": "maqueta del checkout" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "ana/pantalla-pagos", "existe": true, "commits": [
+      { "sha": "016f1fc", "autor": "Ana Torres", "fecha": "2026-11-24T17:45:00-06:00", "mensaje": "ajusta estilos del header" },
+      { "sha": "a3cc0ab", "autor": "Ana Torres", "fecha": "2026-11-22T13:20:00-06:00", "mensaje": "total a pagar en la lista de envíos" },
+      { "sha": "6b42ac8", "autor": "Ana Torres", "fecha": "2026-11-21T16:45:00-06:00", "mensaje": "lista de envíos por pagar" },
+      { "sha": "e7b9ebe", "autor": "Ana Torres", "fecha": "2026-11-19T11:05:00-06:00", "mensaje": "maqueta de la pantalla de pagos" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "ana/pago-ui", "existe": true, "commits": [
-      { "sha": "9a54630", "autor": "Ana Torres", "fecha": "2026-11-23T16:20:00-06:00", "mensaje": "botón de pago sin conectar (espera la API de pedidos)" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "ana/integracion-pagos", "existe": true, "commits": [
+      { "sha": "8588a66", "autor": "Ana Torres", "fecha": "2026-11-23T16:20:00-06:00", "mensaje": "formulario de pago sin conectar (espera la API de pagos)" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "carla/catalogo", "existe": true, "commits": [
-      { "sha": "5c33faa", "autor": "Carla Méndez", "fecha": "2026-11-28T10:15:00-06:00", "mensaje": "buscador por categoría en el catálogo" },
-      { "sha": "ae0fac7", "autor": "Carla Méndez", "fecha": "2026-11-27T13:40:00-06:00", "mensaje": "precios revisados con Doña Lupe" },
-      { "sha": "e41537a", "autor": "Carla Méndez", "fecha": "2026-11-26T12:00:00-06:00", "mensaje": "agrega abarrotes básicos" },
-      { "sha": "f43b46c", "autor": "Carla Méndez", "fecha": "2026-11-25T11:20:00-06:00", "mensaje": "agrega categorías al catálogo" },
-      { "sha": "09337d4", "autor": "Carla Méndez", "fecha": "2026-11-24T13:15:00-06:00", "mensaje": "agrega tortillería" },
-      { "sha": "8beb73e", "autor": "Carla Méndez", "fecha": "2026-11-22T10:40:00-06:00", "mensaje": "agrega lácteos y huevo" },
-      { "sha": "e69db7e", "autor": "Carla Méndez", "fecha": "2026-11-20T12:00:00-06:00", "mensaje": "primeros productos del catálogo" },
-      { "sha": "3efce05", "autor": "Carla Méndez", "fecha": "2026-11-19T09:30:00-06:00", "mensaje": "estructura del catálogo" },
-      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    { "rama": "carla/design-system", "existe": true, "commits": [
+      { "sha": "832d631", "autor": "Carla Méndez", "fecha": "2026-11-28T10:15:00-06:00", "mensaje": "estado vacío del design system" },
+      { "sha": "07c9b74", "autor": "Carla Méndez", "fecha": "2026-11-27T13:40:00-06:00", "mensaje": "validación visual en Campo" },
+      { "sha": "3e691cd", "autor": "Carla Méndez", "fecha": "2026-11-26T12:00:00-06:00", "mensaje": "componente Estado (pagado, rechazado, pendiente)" },
+      { "sha": "3f2a8eb", "autor": "Carla Méndez", "fecha": "2026-11-25T11:20:00-06:00", "mensaje": "orden por columna en Tabla" },
+      { "sha": "53e5c6e", "autor": "Carla Méndez", "fecha": "2026-11-24T13:15:00-06:00", "mensaje": "componente Tabla" },
+      { "sha": "1be40bb", "autor": "Carla Méndez", "fecha": "2026-11-22T10:40:00-06:00", "mensaje": "componente Campo de formulario" },
+      { "sha": "f6d788a", "autor": "Carla Méndez", "fecha": "2026-11-20T12:00:00-06:00", "mensaje": "componente Boton" },
+      { "sha": "3343508", "autor": "Carla Méndez", "fecha": "2026-11-19T09:30:00-06:00", "mensaje": "tokens de color y espaciado del design system" },
+      { "sha": "abf327a", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura" }
     ] }
     ,
-    { "rama": "carla/fotos", "existe": false, "commits": [] }
+    { "rama": "carla/errores-pago", "existe": false, "commits": [] }
     ,
-    { "rama": "luis/piloto", "existe": false, "commits": [] }
+    { "rama": "luis/qa-entrega", "existe": false, "commits": [] }
   ],
   "prs": []
 }

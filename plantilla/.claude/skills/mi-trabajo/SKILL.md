@@ -12,7 +12,7 @@ description: Al abrir sesión en un repositorio inteligente (Basilick). Lee los 
    - Sus tareas en `proyecto.json` (estado, avance, fecha límite, `bloqueada_por`).
    - Si existe, en `estado/analisis.json`: `resumen` y lo que mencione a tu persona.
 4. **Díselo en 3 a 5 líneas**, en este orden:
-   - Qué cambió para ella (p. ej. "Luis terminó la API: **t-pago-ui ya no está bloqueada**").
+   - Qué cambió para ella (p. ej. "Luis terminó la API de pagos: **t-integracion-pagos ya no está bloqueada**").
    - Qué le está marcando el repo (incongruencias, vencimientos) y qué hacer al respecto.
    - Por dónde empezar hoy y por qué.
 5. **Propón cambiarte a la rama de esa tarea** (`git checkout <evidencia.rama>`; si no existe, `git checkout -b <evidencia.rama>`), y arranca cuando acepte.
