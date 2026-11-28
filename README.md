@@ -1,7 +1,7 @@
 # Basilick
 
 Basilick es un repositorio inteligente donde cada desarrollador trabaja
-con su propia sesión de super intelligence y se coordina con el resto
+con su propia sesión de Super Intelligence y se coordina con el resto
 del equipo a través de GitHub. El dashboard es la ventana de gerencia.
 
 ## El problema
@@ -15,10 +15,10 @@ la evidencia y los avisos en el repositorio del proyecto.
 
 ```mermaid
 flowchart LR
-    A["super intelligence de cada desarrollador"] --> B["reportar"]
+    A["Super Intelligence de cada desarrollador"] --> B["reportar"]
     B -->|"commit y push"| C["Repositorio del proyecto"]
     C --> D["GitHub Action"]
-    D --> E["Motor de super intelligence con herramientas"]
+    D --> E["Motor de Super Intelligence con herramientas"]
     E --> F["estado/analisis.json"]
     E --> G["avisos por persona"]
     G --> H["mi-trabajo de cada desarrollador"]
@@ -49,7 +49,7 @@ pagos y ejecuta `reportar`, el motor puede avisarle a Ana que ya puede
 conectar el formulario de pago. Gerencia ve el cambio en el dashboard.
 
 - [Dashboard en vivo](https://basilick.vercel.app/)
-- Repositorio demo `basilick-demo` — enlace pendiente de confirmar.
+- [Repositorio demo](https://github.com/jc7c6j4vyc-stack/basilick-demo).
 - Video de la demo — enlace pendiente.
 
 ## Instalar la plantilla
