@@ -25,7 +25,9 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
             </div>
             <p className="mt-1 text-xs text-slate-600">
               {f.avance_promedio}% · límite {f.fecha_limite}
-              {f.proyeccion && ` · proyección ${f.proyeccion}`}
+              {f.probabilidad_a_tiempo != null && ` · ${Math.round(f.probabilidad_a_tiempo * 100)}% a tiempo`}
+              {f.p50 && ` · P50 ${f.p50}`}
+              {f.p85 && ` · P85 ${f.p85}`}
             </p>
           </div>
         ))}

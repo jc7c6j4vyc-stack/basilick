@@ -6,6 +6,7 @@ import type { AnalisisSI } from "@/lib/tipos";
 import type { Senales } from "@/lib/senales";
 import TarjetasSI from "./TarjetasSI";
 import SenalesResumen from "./SenalesResumen";
+import EvidenciaRevisada from "./EvidenciaRevisada";
 
 const ESTADO = {
   en_tiempo: { texto: "En tiempo", clase: "bg-emerald-100 text-emerald-800" },
@@ -63,7 +64,7 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
             disabled={ocupado}
             className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
           >
-            {cargando ? "La SI está leyendo…" : "¿Cómo va el proyecto?"}
+            {cargando ? "Analizando…" : "Analizar ahora"}
           </button>
           <button
             onClick={actualizar}
@@ -74,6 +75,12 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
           </button>
         </div>
       </div>
+
+      {cargando && (
+        <div role="status" className="animate-pulse rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm font-medium text-emerald-900">
+          La SI está revisando commits y diffs…
+        </div>
+      )}
 
       {error && <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900">{error}</div>}
 
@@ -91,11 +98,12 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
             )}
           </div>
           <TarjetasSI a={analisis} nombres={nombres} />
+          <EvidenciaRevisada items={analisis.evidencia_revisada} rondas={analisis.rondas} />
         </div>
       ) : (
         !cargando && (
           <div className="rounded-lg border border-dashed border-slate-300 p-4 text-slate-600">
-            Sin análisis aún. Pulsa <b>¿Cómo va el proyecto?</b> para que la SI interprete el estado del proyecto.
+            Sin análisis aún. Pulsa <b>Analizar ahora</b> para que la SI interprete el estado del proyecto.
           </div>
         )
       )}
