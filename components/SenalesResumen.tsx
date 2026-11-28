@@ -1,5 +1,13 @@
 import type { Senales } from "@/lib/senales";
+import { CheckCircle2 } from "lucide-react";
 import Tarjeta from "./Tarjeta";
+
+const Vacio = ({ texto }: { texto: string }) => (
+  <p className="flex items-center gap-2 text-bk-muted">
+    <CheckCircle2 className="h-4 w-4 text-bk-ok" aria-hidden />
+    {texto}
+  </p>
+);
 
 // Señales sin SI: lo que se ve aunque la SI no esté disponible.
 export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Record<string, string> }) {
@@ -10,7 +18,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Tarjeta titulo="Reporte vs evidencia (señal)" tono="rojo">
-        {incong.length === 0 && <p className="text-bk-muted">Sin incongruencias detectadas.</p>}
+        {incong.length === 0 && <Vacio texto="Sin incongruencias detectadas." />}
         {incong.map((t) => (
           <p key={t.tarea}>
             <b>{n(t.dueno)}</b> · {t.titulo}: {t.incongruencia} <span className="text-bk-muted">(rama {t.rama})</span>
@@ -18,7 +26,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
         ))}
       </Tarjeta>
       <Tarjeta titulo="Bloqueos (señal)" tono="ambar">
-        {s.bloqueos.length === 0 && <p className="text-bk-muted">Nadie bloquea a nadie.</p>}
+        {s.bloqueos.length === 0 && <Vacio texto="Nadie bloquea a nadie." />}
         {s.bloqueos.map((b) => (
           <p key={b.bloquea}>
             <b>{n(b.bloquea)}</b> bloquea a {b.a.length} {b.a.length === 1 ? "persona" : "personas"} ({b.a.map(n).join(", ")}) con{" "}
@@ -27,7 +35,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
         ))}
       </Tarjeta>
       <Tarjeta titulo="Tareas vencidas (señal)" tono="ambar">
-        {vencidas.length === 0 && <p className="text-bk-muted">Sin tareas vencidas.</p>}
+        {vencidas.length === 0 && <Vacio texto="Sin tareas vencidas." />}
         {vencidas.map((t) => (
           <p key={t.tarea}>
             <b>{t.titulo}</b> ({n(t.dueno)}) venció el {t.fecha_limite} y sigue {t.estado.replace("_", " ")}.
@@ -35,7 +43,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
         ))}
       </Tarjeta>
       <Tarjeta titulo="Va bien (señal)" tono="verde">
-        {bien.length === 0 && <p className="text-bk-muted">Nadie con señales limpias todavía.</p>}
+        {bien.length === 0 && <Vacio texto="Nadie con señales limpias todavía." />}
         {bien.map((p) => (
           <p key={p.persona}>
             <b>{p.nombre}</b>: commits recientes (hace {p.dias_sin_commit} d), sin incongruencias ni vencimientos.
