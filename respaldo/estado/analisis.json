@@ -1,0 +1,362 @@
+{
+  "generado": "2026-11-28T23:23:03.921Z",
+  "commit_analizado": "9703a9f",
+  "modelo": "claude-sonnet-5-5",
+  "rondas": 2,
+  "estado_general": "atrasado",
+  "resumen": "La fase f2 (Construcción), comprometida con Ruta Norte para 2026-12-04, tiene 0% de probabilidad de llegar a tiempo (p50 2026-12-12, p85 2026-12-13). La causa es t-api-pagos de Luis, que está vencida desde 2026-11-26 y bloquea a Ana y a Carla. Si f2 se retrasa, también se pone en riesgo la entrega del 2026-12-11.",
+  "incongruencias": [
+    {
+      "persona": "luis",
+      "tarea": "t-api-pagos",
+      "reportado": "50% de avance, sin bloqueos, el 2026-11-27",
+      "evidencia": "Rama luis/api-pagos con 5 commits. El último es 8e4a1e2 del 2026-11-26, \"valida payload de cobro (sin terminar)\". Hay 3 días sin commits y no hay PR. Los commits muestran modelo de cobro y GET /cobros/:id/estado. POST /cobros no existe todavía.",
+      "lectura": "El 50% parece optimista, porque falta el endpoint crítico POST /cobros y los códigos de error. Además dice \"Ninguno\" en bloqueos, aunque su tarea bloquea a otras dos personas y está vencida hace 2 días."
+    },
+    {
+      "persona": "ana",
+      "tarea": "t-pantalla-pagos",
+      "reportado": "80% de avance el 2026-11-27",
+      "evidencia": "Rama ana/pantalla-pagos con último commit c51d8b7 del 2026-11-24, \"ajusta estilos del header\". Hay 4 días sin commits y no hay PR. Los commits anteriores son la maqueta y la lista de envíos con total a pagar.",
+      "lectura": "El 80% no se ve respaldado. El último trabajo es cosmético y no hay actividad desde el 2026-11-24. Puede estar esperando la API o los componentes de Carla, pero no lo reportó así."
+    }
+  ],
+  "dependencias": [
+    {
+      "bloquea": "luis",
+      "a": [
+        "ana",
+        "carla"
+      ],
+      "tareas": [
+        "t-api-pagos",
+        "t-integracion-pagos",
+        "t-errores-pago"
+      ],
+      "impacto": "t-api-pagos (vencida hace 2 días) bloquea t-integracion-pagos de Ana (límite 2026-12-02) y t-errores-pago de Carla (límite 2026-12-01). Sin POST /cobros y sin los códigos de error no se puede cerrar f2 de punta a punta. Eso pone en riesgo la fecha comprometida del 2026-12-04."
+    }
+  ],
+  "riesgo_fases": [
+    {
+      "fase": "f2",
+      "fecha_limite": "2026-12-04",
+      "probabilidad_a_tiempo": 0,
+      "p50": "2026-12-12",
+      "p85": "2026-12-13",
+      "proyeccion": "2026-12-12",
+      "por_que": "El avance promedio es 43%. t-api-pagos está al 50% y vencida, y bloquea dos tareas. La proyección p50 queda 8 días después del límite y también después de la entrega final del 2026-12-11."
+    }
+  ],
+  "necesitan_ayuda": [
+    {
+      "persona": "luis",
+      "por_que": "Es el cuello de botella de f2. Tiene la tarea vencida y bloquea a dos personas. Además tiene a su cargo t-qa-entrega.",
+      "sugerencia": "Priorizar POST /cobros y publicar los códigos de error de rechazo antes de seguir con otras validaciones. Considerar que Ana o Carla ayuden con el contrato o con mocks."
+    }
+  ],
+  "avisos": [
+    {
+      "orden": 1,
+      "a": "luis",
+      "tipo": "persona",
+      "mensaje": "Luis, tu SI y tú: t-api-pagos lleva 2 días vencida y bloquea a Ana y a Carla. Hoy mismo publica los códigos de error de rechazo, que Carla necesita, y un POST /cobros mínimo o un mock, que necesita Ana. Haz commits y abre un PR en borrador. Corrige también tu reporte: sí tienes bloqueos y el avance real es menor a 50%.",
+      "condicion": ""
+    },
+    {
+      "orden": 2,
+      "a": "ana",
+      "tipo": "persona",
+      "mensaje": "Ana, tu SI y tú: no hay commits en t-pantalla-pagos desde el 2026-11-24, y el 80% no se ve respaldado. Termina lo que no depende de la API y abre un PR. Mientras llega POST /cobros, integra con un mock basado en el contrato OpenAPI. Reporta con claridad que estás bloqueada.",
+      "condicion": ""
+    },
+    {
+      "orden": 3,
+      "a": "carla",
+      "tipo": "persona",
+      "mensaje": "Carla, tu SI y tú: gracias por el ritmo constante en el design system. Para destrabar t-errores-pago, pídele hoy a Luis los códigos de error. Mientras tanto, crea la rama y avanza las pantallas con los códigos del contrato OpenAPI.",
+      "condicion": ""
+    },
+    {
+      "orden": 4,
+      "a": "gerencia",
+      "tipo": "gerencia",
+      "mensaje": "La fase f2 tiene 0% de probabilidad de llegar a tiempo (p50 2026-12-12) por el retraso de t-api-pagos de Luis, que bloquea a Ana y a Carla. Hay que decidir si se refuerza el backend o se renegocia con Ruta Norte la fecha del 2026-12-04.",
+      "condicion": "si en 24 h no hay commits ni un POST /cobros o mock disponible en luis/api-pagos"
+    }
+  ],
+  "va_bien": [
+    {
+      "persona": "carla",
+      "por_que": "Tiene 9 commits en carla/design-system, con el último 9aeee36 del 2026-11-28. Los commits corresponden a la tarea: Tabla, Campo, Estado y tokens. t-design-system va al 75% y vence el 2026-11-29. Reportó con honestidad su bloqueo en t-errores-pago."
+    }
+  ],
+  "evidencia_revisada": [
+    {
+      "herramienta": "leer_reporte",
+      "objetivo": "luis",
+      "hallazgo": "1 reportes; último 2026-11-27"
+    },
+    {
+      "herramienta": "ver_commits",
+      "objetivo": "luis/api-pagos",
+      "hallazgo": "5 commits; último 8e4a1e2 el 2026-11-26"
+    },
+    {
+      "herramienta": "ver_commits",
+      "objetivo": "carla/design-system",
+      "hallazgo": "9 commits; último 9aeee36 el 2026-11-28"
+    },
+    {
+      "herramienta": "ver_commits",
+      "objetivo": "ana/pantalla-pagos",
+      "hallazgo": "5 commits; último c51d8b7 el 2026-11-24"
+    }
+  ],
+  "senales": {
+    "hoy": "2026-11-28",
+    "tareas": [
+      {
+        "tarea": "t-diseno-ui",
+        "titulo": "Diseño de pantallas de pagos aprobado por el cliente",
+        "dueno": "carla",
+        "fase": "f1",
+        "estado": "hecha",
+        "avance": 100,
+        "fecha_limite": "2026-11-18",
+        "rama": "carla/diseno-ui",
+        "rama_existe": true,
+        "commits_total": 3,
+        "ultimo_commit": "2026-11-17",
+        "dias_sin_commit": 11,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [],
+        "incongruencia": null
+      },
+      {
+        "tarea": "t-contrato-api",
+        "titulo": "Contrato de la API de pagos (OpenAPI)",
+        "dueno": "luis",
+        "fase": "f1",
+        "estado": "hecha",
+        "avance": 100,
+        "fecha_limite": "2026-11-18",
+        "rama": "luis/contrato-api",
+        "rama_existe": true,
+        "commits_total": 3,
+        "ultimo_commit": "2026-11-18",
+        "dias_sin_commit": 10,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [],
+        "incongruencia": null
+      },
+      {
+        "tarea": "t-api-pagos",
+        "titulo": "API de pagos: cobros y facturas",
+        "dueno": "luis",
+        "fase": "f2",
+        "estado": "en_progreso",
+        "avance": 50,
+        "fecha_limite": "2026-11-26",
+        "rama": "luis/api-pagos",
+        "rama_existe": true,
+        "commits_total": 5,
+        "ultimo_commit": "2026-11-25",
+        "dias_sin_commit": 3,
+        "pr": null,
+        "vencida": true,
+        "dias_vencida": 2,
+        "bloqueada_por": [],
+        "incongruencia": "Reporta 50% pero no hay commits en 3 días y no tiene PR."
+      },
+      {
+        "tarea": "t-pantalla-pagos",
+        "titulo": "Pantalla de pagos del portal",
+        "dueno": "ana",
+        "fase": "f2",
+        "estado": "en_progreso",
+        "avance": 80,
+        "fecha_limite": "2026-11-30",
+        "rama": "ana/pantalla-pagos",
+        "rama_existe": true,
+        "commits_total": 5,
+        "ultimo_commit": "2026-11-24",
+        "dias_sin_commit": 4,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [],
+        "incongruencia": "Reporta 80% pero no hay commits en 4 días y no tiene PR."
+      },
+      {
+        "tarea": "t-integracion-pagos",
+        "titulo": "Conectar el formulario de pago con la API",
+        "dueno": "ana",
+        "fase": "f2",
+        "estado": "bloqueada",
+        "avance": 10,
+        "fecha_limite": "2026-12-02",
+        "rama": "ana/integracion-pagos",
+        "rama_existe": true,
+        "commits_total": 2,
+        "ultimo_commit": "2026-11-23",
+        "dias_sin_commit": 5,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [
+          {
+            "tarea": "t-api-pagos",
+            "dueno": "luis"
+          }
+        ],
+        "incongruencia": null
+      },
+      {
+        "tarea": "t-design-system",
+        "titulo": "Componentes del design system (tablas, formularios, estados)",
+        "dueno": "carla",
+        "fase": "f2",
+        "estado": "en_progreso",
+        "avance": 75,
+        "fecha_limite": "2026-11-29",
+        "rama": "carla/design-system",
+        "rama_existe": true,
+        "commits_total": 9,
+        "ultimo_commit": "2026-11-28",
+        "dias_sin_commit": 0,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [],
+        "incongruencia": null
+      },
+      {
+        "tarea": "t-errores-pago",
+        "titulo": "Pantallas de error y rechazo de pago",
+        "dueno": "carla",
+        "fase": "f2",
+        "estado": "bloqueada",
+        "avance": 0,
+        "fecha_limite": "2026-12-01",
+        "rama": "carla/errores-pago",
+        "rama_existe": false,
+        "commits_total": 0,
+        "ultimo_commit": null,
+        "dias_sin_commit": null,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [
+          {
+            "tarea": "t-api-pagos",
+            "dueno": "luis"
+          }
+        ],
+        "incongruencia": null
+      },
+      {
+        "tarea": "t-qa-entrega",
+        "titulo": "QA y release del sprint al cliente",
+        "dueno": "luis",
+        "fase": "f3",
+        "estado": "pendiente",
+        "avance": 0,
+        "fecha_limite": "2026-12-11",
+        "rama": "luis/qa-entrega",
+        "rama_existe": false,
+        "commits_total": 0,
+        "ultimo_commit": null,
+        "dias_sin_commit": null,
+        "pr": null,
+        "vencida": false,
+        "dias_vencida": 0,
+        "bloqueada_por": [],
+        "incongruencia": null
+      }
+    ],
+    "bloqueos": [
+      {
+        "bloquea": "luis",
+        "a": [
+          "ana",
+          "carla"
+        ],
+        "tareas_bloqueadas": [
+          "t-integracion-pagos",
+          "t-errores-pago"
+        ],
+        "tareas_que_bloquean": [
+          "t-api-pagos"
+        ]
+      }
+    ],
+    "fases": [
+      {
+        "fase": "f1",
+        "nombre": "Diseño técnico",
+        "fecha_limite": "2026-11-18",
+        "avance_promedio": 100,
+        "proyeccion": "2026-11-28",
+        "en_riesgo": false,
+        "probabilidad_a_tiempo": 1,
+        "p50": "2026-11-28",
+        "p85": "2026-11-28",
+        "dias_historial": 12,
+        "advertencia_prediccion": null
+      },
+      {
+        "fase": "f2",
+        "nombre": "Construcción",
+        "fecha_limite": "2026-12-04",
+        "avance_promedio": 43,
+        "proyeccion": "2026-12-12",
+        "en_riesgo": true,
+        "probabilidad_a_tiempo": 0,
+        "p50": "2026-12-12",
+        "p85": "2026-12-13",
+        "dias_historial": 10,
+        "advertencia_prediccion": null
+      },
+      {
+        "fase": "f3",
+        "nombre": "QA y entrega",
+        "fecha_limite": "2026-12-11",
+        "avance_promedio": 0,
+        "proyeccion": null,
+        "en_riesgo": false,
+        "probabilidad_a_tiempo": null,
+        "p50": null,
+        "p85": null,
+        "dias_historial": 0,
+        "advertencia_prediccion": null
+      }
+    ],
+    "personas": [
+      {
+        "persona": "ana",
+        "nombre": "Ana Torres",
+        "tareas": 2,
+        "dias_sin_commit": 4,
+        "va_bien": false
+      },
+      {
+        "persona": "luis",
+        "nombre": "Luis Ramírez",
+        "tareas": 3,
+        "dias_sin_commit": 3,
+        "va_bien": false
+      },
+      {
+        "persona": "carla",
+        "nombre": "Carla Méndez",
+        "tareas": 3,
+        "dias_sin_commit": 0,
+        "va_bien": true
+      }
+    ]
+  }
+}

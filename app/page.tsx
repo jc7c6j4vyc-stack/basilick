@@ -20,6 +20,7 @@ export default async function Home() {
           <p className="flex items-center gap-2 font-display text-sm font-medium tracking-wide text-bk-brand">
             <Hexagon className="h-5 w-5 drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]" aria-hidden />
             Basilick · SI for Teams
+            <a href="/nuevo" className="ml-2 rounded-full border border-emerald-500/40 px-2 py-0.5 text-xs text-emerald-300 hover:bg-emerald-500/10">+ Nuevo proyecto</a>
           </p>
           <h1 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">{datos.proyecto.proyecto.nombre}</h1>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-bk-muted">
