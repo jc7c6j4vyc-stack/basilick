@@ -12,18 +12,18 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
   const n = (id: string) => nombres[id] ?? id;
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-bold">Métricas</h2>
+      <h2 className="text-lg font-semibold">Métricas</h2>
 
       <div className="grid gap-3 md:grid-cols-3">
         {senales.fases.map((f) => (
-          <div key={f.fase} className="rounded-lg border border-slate-200 bg-white p-3">
+          <div key={f.fase} className="rounded-xl border border-bk-border bg-bk-surface p-3">
             <p className="text-sm font-semibold">
-              {f.nombre} <span className="text-slate-400">({f.fase})</span>
+              {f.nombre} <span className="text-bk-muted">({f.fase})</span>
             </p>
-            <div className="mt-2 h-2 rounded bg-slate-200">
-              <div className={`h-2 rounded ${f.en_riesgo ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${f.avance_promedio}%` }} />
+            <div className="mt-2 h-2 rounded bg-bk-border">
+              <div className={`h-2 rounded ${f.en_riesgo ? "bg-bk-warn" : "bg-bk-ok"}`} style={{ width: `${f.avance_promedio}%` }} />
             </div>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-zinc-300">
               {f.avance_promedio}% · límite {f.fecha_limite}
               {f.probabilidad_a_tiempo != null && ` · ${Math.round(f.probabilidad_a_tiempo * 100)}% a tiempo`}
               {f.p50 && ` · P50 ${f.p50}`}
@@ -33,9 +33,9 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-bk-border bg-bk-surface">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-100 text-xs uppercase text-slate-600">
+          <thead className="bg-bk-surface-2 text-xs text-bk-muted">
             <tr>
               <th className="p-2">Tarea</th>
               <th className="p-2">Dueño</th>
@@ -48,20 +48,20 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
           </thead>
           <tbody>
             {senales.tareas.map((t) => (
-              <tr key={t.tarea} className="border-t border-slate-100">
+              <tr key={t.tarea} className="border-t border-bk-border">
                 <td className="p-2">
                   {t.titulo}
-                  <div className="text-xs text-slate-400">{t.rama}</div>
+                  <div className="text-xs text-bk-muted">{t.rama}</div>
                 </td>
                 <td className="p-2">{n(t.dueno)}</td>
                 <td className="p-2">
                   {ETIQUETA[t.estado] ?? t.estado}
                   {t.bloqueada_por.length > 0 && (
-                    <div className="text-xs text-amber-700">por {t.bloqueada_por.map((b) => n(b.dueno)).join(", ")}</div>
+                    <div className="text-xs text-amber-400">por {t.bloqueada_por.map((b) => n(b.dueno)).join(", ")}</div>
                   )}
                 </td>
                 <td className="p-2">{t.avance}%</td>
-                <td className={`p-2 ${t.vencida ? "font-semibold text-red-700" : ""}`}>
+                <td className={`p-2 ${t.vencida ? "font-semibold text-rose-400" : ""}`}>
                   {t.fecha_limite}
                   {t.vencida && " (vencida)"}
                 </td>
@@ -75,7 +75,7 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
         </table>
       </div>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-bk-muted">
         {datos.reportes.length} reportes leídos · {datos.actividad.ramas.length} ramas · {datos.actividad.prs.length} PRs
       </p>
     </section>

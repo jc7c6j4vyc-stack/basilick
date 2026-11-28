@@ -1,7 +1,7 @@
 import type { AnalisisSI } from "@/lib/tipos";
 import Tarjeta from "./Tarjeta";
 
-const Vacio = () => <p className="text-slate-500">Nada que reportar.</p>;
+const Vacio = () => <p className="text-bk-muted">Nada que reportar.</p>;
 
 export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Record<string, string> }) {
   const n = (id: string) => nombres[id] ?? id;
@@ -15,7 +15,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
             <p className="font-semibold">
               {n(i.persona)} · {i.tarea}: reporta {i.reportado}
             </p>
-            <p className="text-slate-600">Evidencia: {i.evidencia}</p>
+            <p className="text-zinc-300">Evidencia: {i.evidencia}</p>
             <p>{i.lectura}</p>
           </div>
         ))}
@@ -27,7 +27,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
             <p className="font-semibold">
               {n(d.bloquea)} bloquea a {d.a.map(n).join(" y ")}
             </p>
-            <p className="text-slate-600">Tareas: {d.tareas.join(", ")}</p>
+            <p className="text-zinc-300">Tareas: {d.tareas.join(", ")}</p>
             <p>{d.impacto}</p>
           </div>
         ))}
@@ -39,12 +39,12 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
             <p className="font-semibold">
               {r.fase}: límite {r.fecha_limite}
               {r.probabilidad_a_tiempo != null && r.probabilidad_a_tiempo >= 0 && (
-                <span className="ml-2 rounded bg-slate-800 px-2 py-0.5 text-xs text-white">
+                <span className="ml-2 rounded bg-zinc-700 px-2 py-0.5 font-mono text-xs text-white">
                   {Math.round(r.probabilidad_a_tiempo * 100)}% a tiempo
                 </span>
               )}
             </p>
-            <p className="text-slate-600">
+            <p className="text-zinc-300">
               P50 {r.p50 ?? r.proyeccion} · P85 {r.p85 ?? "—"}
             </p>
             <p>{r.por_que}</p>
@@ -57,7 +57,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           <div key={k}>
             <p className="font-semibold">{n(h.persona)}</p>
             <p>{h.por_que}</p>
-            <p className="text-slate-600">Sugerencia: {h.sugerencia}</p>
+            <p className="text-zinc-300">Sugerencia: {h.sugerencia}</p>
           </div>
         ))}
       </Tarjeta>
@@ -66,9 +66,9 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
         <ol className="space-y-2">
           {avisos.map((v, k) => (
             <li key={k}>
-              <span className="mr-2 inline-block rounded bg-slate-800 px-2 text-xs font-bold text-white">{v.orden}</span>
+              <span className="mr-2 inline-block rounded bg-zinc-700 px-2 font-mono text-xs font-bold text-white">{v.orden}</span>
               <b>{v.tipo === "gerencia" ? "Gerencia" : n(v.a)}</b>
-              {v.condicion && <span className="text-slate-500"> ({v.condicion})</span>}: {v.mensaje}
+              {v.condicion && <span className="text-bk-muted"> ({v.condicion})</span>}: {v.mensaje}
             </li>
           ))}
         </ol>

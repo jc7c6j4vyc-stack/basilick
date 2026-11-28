@@ -9,9 +9,9 @@ import SenalesResumen from "./SenalesResumen";
 import EvidenciaRevisada from "./EvidenciaRevisada";
 
 const ESTADO = {
-  en_tiempo: { texto: "En tiempo", clase: "bg-emerald-100 text-emerald-800" },
-  en_riesgo: { texto: "En riesgo", clase: "bg-amber-100 text-amber-800" },
-  atrasado: { texto: "Atrasado", clase: "bg-red-100 text-red-800" },
+  en_tiempo: { texto: "En tiempo", clase: "bg-emerald-500/15 text-emerald-300" },
+  en_riesgo: { texto: "En riesgo", clase: "bg-amber-500/15 text-amber-300" },
+  atrasado: { texto: "Atrasado", clase: "bg-rose-500/15 text-rose-300" },
 } as const;
 
 export default function PanelSI({
@@ -66,11 +66,11 @@ export default function PanelSI({
   const ocupado = cargando || refrescando;
 
   return (
-    <section className="space-y-4 rounded-xl border-2 border-emerald-600 bg-white p-4 shadow md:p-6">
+    <section className="space-y-4 rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent p-5 md:p-8">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-xl font-bold md:text-2xl">Lo que dice la Super Intelligence</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-semibold tracking-tight md:text-2xl">Lo que dice la Super Intelligence</h2>
+          <p className="text-sm text-bk-muted">
             La SI lee el repo del proyecto (plan, reportes, commits, ramas y PRs) y lo interpreta.
           </p>
         </div>
@@ -79,14 +79,14 @@ export default function PanelSI({
             onClick={pedirAnalisis}
             disabled={ocupado}
             title="Corre el motor de SI desde aquí. Gasta saldo de la API; normalmente no hace falta: el repo se analiza solo en cada push."
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+            className="rounded-lg border border-bk-border px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-bk-surface-2 disabled:opacity-50"
           >
             {cargando ? "Analizando…" : "Analizar ahora (usa saldo)"}
           </button>
           <button
             onClick={actualizar}
             disabled={ocupado}
-            className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="rounded-lg bg-bk-brand px-4 py-2 text-sm font-semibold text-bk-bg hover:bg-emerald-400 disabled:opacity-50"
           >
             {refrescando ? "Actualizando…" : "Actualizar"}
           </button>
@@ -94,22 +94,22 @@ export default function PanelSI({
       </div>
 
       {cargando && (
-        <div role="status" className="animate-pulse rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm font-medium text-emerald-900">
+        <div role="status" className="animate-pulse rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm font-medium text-emerald-200">
           La SI está revisando commits y diffs…
         </div>
       )}
 
-      {error && <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900">{error}</div>}
+      {error && <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</div>}
 
       {analisis ? (
         <div className="space-y-4">
-          <div className="rounded-lg bg-slate-50 p-4">
+          <div className="rounded-xl bg-bk-surface p-5">
             <span className={`mr-2 rounded-full px-3 py-1 text-sm font-bold ${ESTADO[analisis.estado_general]?.clase ?? ""}`}>
               {ESTADO[analisis.estado_general]?.texto ?? analisis.estado_general}
             </span>
             <p className="mt-3 text-lg">{analisis.resumen}</p>
             {generado && (
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-bk-muted">
                 Análisis del repo generado {new Date(generado).toLocaleString("es-MX", { timeZone: "America/Chihuahua" })}
               </p>
             )}
@@ -119,14 +119,14 @@ export default function PanelSI({
         </div>
       ) : (
         !cargando && (
-          <div className="rounded-lg border border-dashed border-slate-300 p-4 text-slate-600">
+          <div className="rounded-lg border border-dashed border-bk-border p-4 text-bk-muted">
             El repo todavía no tiene análisis. Se genera solo con el siguiente push a <code>main</code> (GitHub Action del repo inteligente).
           </div>
         )
       )}
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-slate-500">Señales calculadas sin SI (siempre visibles)</h3>
+        <h3 className="mb-2 text-sm font-semibold text-bk-muted">Señales calculadas sin SI (siempre visibles)</h3>
         <SenalesResumen s={senales} nombres={nombres} />
       </div>
     </section>

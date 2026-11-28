@@ -1,23 +1,36 @@
+import { AlertTriangle, CheckCircle2, GitBranch, Info, LifeBuoy, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Tono = "rojo" | "ambar" | "verde" | "azul" | "slate";
+
+const TONOS: Record<Tono, { icono: LucideIcon; clase: string }> = {
+  rojo: { icono: AlertTriangle, clase: "text-bk-risk" },
+  ambar: { icono: GitBranch, clase: "text-bk-warn" },
+  verde: { icono: CheckCircle2, clase: "text-bk-ok" },
+  azul: { icono: LifeBuoy, clase: "text-bk-info" },
+  slate: { icono: Info, clase: "text-bk-muted" },
+};
+
 export default function Tarjeta({
   titulo,
   tono = "slate",
+  icono,
   children,
 }: {
   titulo: string;
-  tono?: "rojo" | "ambar" | "verde" | "azul" | "slate";
+  tono?: Tono;
+  icono?: LucideIcon;
   children: React.ReactNode;
 }) {
-  const borde = {
-    rojo: "border-l-red-500",
-    ambar: "border-l-amber-500",
-    verde: "border-l-emerald-500",
-    azul: "border-l-sky-500",
-    slate: "border-l-slate-400",
-  }[tono];
+  const t = TONOS[tono];
+  const Icono = icono ?? t.icono;
   return (
-    <section className={`rounded-lg border border-slate-200 border-l-4 ${borde} bg-white p-4 shadow-sm`}>
-      <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-700">{titulo}</h3>
-      <div className="space-y-2 text-sm">{children}</div>
+    <section className="rounded-xl border border-bk-border bg-bk-surface p-5">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-medium text-bk-text">
+        <Icono className={cn("h-4 w-4 shrink-0", t.clase)} aria-hidden />
+        {titulo}
+      </h3>
+      <div className="space-y-3 text-sm text-zinc-300">{children}</div>
     </section>
   );
 }

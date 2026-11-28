@@ -2,6 +2,7 @@ import { cargarDatos } from "@/lib/datos";
 import { calcularSenales } from "@/lib/senales";
 import PanelSI from "@/components/PanelSI";
 import Metricas from "@/components/Metricas";
+import { Building2, CalendarDays, Hexagon } from "lucide-react";
 
 // Siempre lee datos frescos (botón "Actualizar")
 export const dynamic = "force-dynamic";
@@ -13,22 +14,44 @@ export default async function Home() {
   const nombres = Object.fromEntries(datos.proyecto.personas.map((p) => [p.id, p.nombre]));
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-8">
-      <header className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Basilick · SI for Teams</p>
-          <h1 className="text-2xl font-bold md:text-3xl">{datos.proyecto.proyecto.nombre}</h1>
-          <p className="text-slate-600">
-            {datos.proyecto.proyecto.agencia} · entrega {datos.proyecto.proyecto.fecha_entrega}
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 p-4 md:p-8">
+      <header className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div className="space-y-2">
+          <p className="flex items-center gap-2 text-sm font-medium text-bk-brand">
+            <Hexagon className="h-5 w-5" aria-hidden />
+            Basilick · SI for Teams
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight">{datos.proyecto.proyecto.nombre}</h1>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-bk-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <Building2 className="h-4 w-4" aria-hidden />
+              {datos.proyecto.proyecto.agencia}
+              {datos.proyecto.proyecto.cliente && (
+                <>
+                  <span aria-hidden>→</span>
+                  <span className="font-medium text-zinc-200">{datos.proyecto.proyecto.cliente}</span>
+                </>
+              )}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="h-4 w-4" aria-hidden />
+              Entrega <span className="font-mono text-xs text-zinc-200">{datos.proyecto.proyecto.fecha_entrega}</span>
+            </span>
           </p>
         </div>
-        <p className="text-xs text-slate-500">
-          Fuente: <b>{datos.fuente === "github" ? "GitHub (en vivo)" : "respaldo local"}</b> · hoy {senales.hoy}
-        </p>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-bk-muted">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-bk-border bg-bk-surface px-3 py-1">
+            <span className={`h-1.5 w-1.5 rounded-full ${datos.fuente === "github" ? "bg-bk-ok" : "bg-bk-warn"}`} aria-hidden />
+            Fuente: <b className="font-medium text-zinc-200">{datos.fuente === "github" ? "GitHub (en vivo)" : "respaldo local"}</b>
+          </span>
+          <span className="rounded-full border border-bk-border bg-bk-surface px-3 py-1">
+            hoy <span className="font-mono text-zinc-200">{senales.hoy}</span>
+          </span>
+        </div>
       </header>
 
       {datos.aviso_fuente && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{datos.aviso_fuente}</div>
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200">{datos.aviso_fuente}</div>
       )}
 
       <PanelSI senales={senales} nombres={nombres} inicial={datos.analisis ?? null} />
