@@ -363,7 +363,7 @@ El repo demo (`tiendita-demo`) es aparte y tiene su propio `proyecto.json`, `rep
 | Persona | Usuario GitHub | Nombre | Rol confirmado | Responsable de (por prioridad) |
 |---|---|---|---|---|
 | **Líder** | `sinaloa10` | _pendiente_ | ✅ confirmado | **Encargado técnico de todo el proyecto y alineador del producto** (§10.1): dueño de la arquitectura, de los contratos de §7 y de `main`; revisa y aprueba los PRs; decide cualquier cambio de producto, enfoque o prioridades; vigila los hitos del §2 y reasigna trabajo si alguien se atrasa. |
-| **A** | `jc7c6j4vyc-stack` (dueño del repo) | _pendiente_ | ❌ pendiente | **Prio 1:** Next.js + deploy en Vercel en la primera hora (tiene acceso al repo para conectarlo). Luego **Prio 2:** `lib/senales.ts`, `lib/si.ts`, `api/analisis` y la UI del dashboard (panel de la SI protagonista, tarjetas, botón "Actualizar"). Al final: video. |
+| **A** | `jc7c6j4vyc-stack` (dueño del repo) | Omar Chacón | ✅ confirmado (acepta el propuesto) | **Prio 1:** Next.js + deploy en Vercel en la primera hora (tiene acceso al repo para conectarlo). Luego **Prio 2:** `lib/senales.ts`, `lib/si.ts`, `api/analisis` y la UI del dashboard (panel de la SI protagonista, tarjetas, botón "Actualizar"). Al final: video. |
 | **B** | `4radM` | _pendiente_ | ❌ pendiente | **Prio 3:** repo demo `tiendita-demo` (script de historial, ramas, commits fechados, los 5 casos), `lib/fuentes/github.ts` y `respaldo/`. Luego **Prio 4:** skill `reportar` de punta a punta. Además: README, párrafo, chequeo R2 y guion del video. |
 
 Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como prefijo).
