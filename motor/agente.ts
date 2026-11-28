@@ -7,8 +7,9 @@ import { HERRAMIENTAS, ejecutarHerramienta, type EvidenciaRevisada } from "./her
 
 // El motor de Basilick: un agente de SI que investiga el repo con herramientas y entrega su interpretación.
 
-export const MODELO_SI = "claude-opus-5-5";
-const MAX_RONDAS = 6; // rondas de herramientas antes de exigir la respuesta final
+// Modelo configurable sin tocar código. Por defecto Sonnet 5.5 (decisión de costo, bitácora 16:45).
+export const MODELO_SI = process.env.MODELO_SI || "claude-sonnet-5-5";
+const MAX_RONDAS = 4; // rondas de herramientas antes de exigir la respuesta final (cuida el saldo)
 
 export class ErrorSI extends Error {
   constructor(message: string, public status: number = 500) {
@@ -99,6 +100,8 @@ export async function ejecutarMotor(
       tools: HERRAMIENTAS,
       messages: mensajes,
       output_config: { effort: "medium", format: { type: "json_schema", schema: ESQUEMA_ANALISIS } },
+      // Caché de prompt: el prefijo (sistema, herramientas, contexto y rondas previas) se cobra a fracción en cada ronda.
+      cache_control: { type: "ephemeral" },
     });
 
     if (respuesta.stop_reason === "refusal") throw new ErrorSI("La SI se negó a responder esta solicitud.", 502);

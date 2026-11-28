@@ -1,5 +1,5 @@
 # Basilick · el repo piensa solo.
-# En cada push (de cualquier rama: los commits de cada persona son evidencia), corre el motor de SI,
+# En cada push a main (ahí publica reportar), corre el motor de SI. Lee la evidencia de todas las ramas,
 # que revisa commits, diffs, PRs y reportes, y escribe sus conclusiones en main:
 #   estado/analisis.json  → lo lee la ventana de gerencia
 #   avisos/<persona>.md   → lo lee la SI de cada persona al abrir sesión (skill mi-trabajo)
@@ -11,7 +11,7 @@ name: Basilick · motor de SI
 
 on:
   push:
-    branches: ["**"]
+    branches: [main] # solo main: reportar publica en main; cuida el saldo de la API
     paths-ignore: ["estado/**", "avisos/**"]
   workflow_dispatch: {}
 

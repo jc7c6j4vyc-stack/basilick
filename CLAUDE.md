@@ -179,7 +179,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 |---|---|---|
 | Ventana | **Next.js (App Router) + TypeScript + Tailwind** en **Vercel** | URL pública en minutos; rutas de servidor para guardar llaves fuera del navegador. |
 | Motor | **TypeScript** en `motor/` de este repo, ejecutado con `tsx` | Un solo motor para la Action y para la ruta de respaldo del dashboard. |
-| SI | **API de Anthropic** (`@anthropic-ai/sdk`), modelo **`claude-opus-5-5`**, con uso de herramientas | El motor es un agente que decide qué evidencia revisar. |
+| SI | **API de Anthropic** (`@anthropic-ai/sdk`), modelo **`claude-sonnet-5-5`** (variable `MODELO_SI`), con uso de herramientas y caché de prompt | El motor es un agente que decide qué evidencia revisar. |
 | GitHub | **Octokit** (`@octokit/rest`) | Herramientas del motor y lectura del dashboard. |
 | Ejecución en el repo | **GitHub Actions** en el repo demo | El repo "piensa" en cada push y escribe sus conclusiones. |
 | Datos | **Sin base de datos** | Principio 1. |
@@ -207,7 +207,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 
 ### "Nuevo proyecto" (crear el repo inteligente desde la ventana)
 1. `app/nuevo/page.tsx`: formulario con nombre, meta, fecha de inicio y de entrega, y personas (nombre, usuario de GitHub, rol).
-2. `app/api/planear/route.ts`: la SI (`claude-opus-5-5`, salida JSON con el esquema de `proyecto.json`) propone fases con compuerta y tareas con dueño y fecha. El gerente lo ve y lo ajusta antes de aprobar.
+2. `app/api/planear/route.ts`: la SI (`claude-sonnet-5-5`, salida JSON con el esquema de `proyecto.json`) propone fases con compuerta y tareas con dueño y fecha. El gerente lo ve y lo ajusta antes de aprobar.
 3. `app/api/crear-repo/route.ts`: crea el repo con la API de GitHub "crear desde plantilla" (`POST /repos/{owner}/{plantilla}/generate`), sube el `proyecto.json` aprobado y devuelve el enlace junto con los pasos siguientes (cargar el secreto, invitar al equipo).
 4. Requiere un repo plantilla en GitHub (`basilick-plantilla`, marcado como *template*, con el contenido de `plantilla/`) y `GITHUB_TOKEN_CREAR` en Vercel (fine-grained con permiso de Administration y Contents de escritura sobre la cuenta). **Nunca** en el repo.
 
@@ -215,12 +215,12 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 - **Motor (`motor/`):**
   - `senales.ts`: cálculos sin SI, incluida la probabilidad por fase con Monte Carlo (`motor/prediccion.ts`, tomado del borrador de Omar).
   - `herramientas.ts`: las 4 herramientas, sobre Octokit.
-  - `agente.ts`: bucle de herramientas con `claude-opus-5-5` y salida final JSON con el esquema del §7.
+  - `agente.ts`: bucle de herramientas con `claude-sonnet-5-5` (máx. 4 rondas, caché de prompt) y salida final JSON con el esquema del §7.
   - `cli.ts`: entrada para la Action; corre el motor y escribe `estado/` y `avisos/`.
 
   Antes de escribir código de la API, carga el skill `claude-api` para confirmar la sintaxis de herramientas y de salida estructurada. Ojo: en este modelo `tool_choice` forzado da error; usa `auto`. Revisa `stop_reason` (puede ser `"refusal"`). Limita el agente a unas 15 llamadas de herramienta.
 - **Workflow (`plantilla/.github/workflows/basilick.yml`):**
-  - Se dispara con `on: push` y `paths-ignore: [estado/**, avisos/**]`, para no entrar en bucle.
+  - Se dispara solo con push a `main` (ahí publica `reportar`) y con `paths-ignore: [estado/**, avisos/**]`, para no entrar en bucle ni gastar saldo de más.
   - Tiene `permissions: contents: write`.
   - Hace checkout del repo demo y de `jc7c6j4vyc-stack/basilick`, y corre `npx tsx motor/cli.ts`.
   - Commit del bot con `[skip ci]`.
@@ -528,3 +528,4 @@ Solo `sinaloa10` agrega entradas (o una SI por instrucción explícita suya). Fo
 - 16:05 — **El gerente crea el repo inteligente desde la ventana ("Nuevo proyecto"): la SI planea fases y tareas y se crea el repo desde la plantilla.** Límite de tiempo: arranca tras validar el motor (~4:45), y si a las 5:45 no funciona en la URL pública, se corta. Lo hace el Líder. — Cubre el pilar "planear" del reto y completa la historia: el gerente planea con la SI, las SI del equipo trabajan y reportan, el repo da seguimiento.
 - 16:05 — Se agrega el §2.1 "Cómo trabaja un equipo con Basilick" (roles y respuestas para los jueces). README y video deben decir lo mismo.
 - 16:23 — **El demo cambia de "tiendita" a una software factory:** Mezquite Software entrega a su cliente Ruta Norte Logística el sprint "Pagos y facturación del portal de clientes"; el repo demo se llama `basilick-demo`. — Basilick es para empresas de desarrollo; el demo debe mostrar a un equipo de devs, no el negocio del cliente.
+- 16:45 — **Saldo de la API: 5 USD.** El motor usa **Sonnet 5.5** por defecto (variable `MODELO_SI`), máximo 4 rondas, caché de prompt; la Action corre solo con push a `main`; "Analizar ahora" reutiliza el último análisis por 10 min si los datos no cambiaron (`?forzar=1` para recalcular). — Cada análisis con Opus costaba ~0.6–0.9 USD; con esto, ~0.15–0.25 USD. **Nadie corre el motor en bucle ni pulsa "Analizar ahora" sin necesidad.**

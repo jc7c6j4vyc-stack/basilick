@@ -1,4 +1,4 @@
-commit abf327a
+commit dfc1eb0
 Autor: Luis Ramírez
 Fecha: 2026-11-16T09:00:00-06:00
 
@@ -21,7 +21,7 @@ Fecha: 2026-11-16T09:00:00-06:00
 
 diff --git a/.claude/skills/mi-trabajo/SKILL.md b/.claude/skills/mi-trabajo/SKILL.md
 new file mode 100644
-index 0000000..e837bdf
+index 0000000..8f84482
 --- /dev/null
 +++ b/.claude/skills/mi-trabajo/SKILL.md
 @@ -0,0 +1,20 @@
@@ -47,7 +47,7 @@ index 0000000..e837bdf
 +No edites `avisos/` ni `estado/`. Si la persona no está de acuerdo con un aviso, que lo explique en su reporte al cerrar sesión.
 diff --git a/.claude/skills/reportar/SKILL.md b/.claude/skills/reportar/SKILL.md
 new file mode 100644
-index 0000000..fdcd1a4
+index 0000000..8a7d233
 --- /dev/null
 +++ b/.claude/skills/reportar/SKILL.md
 @@ -0,0 +1,39 @@
@@ -92,12 +92,12 @@ index 0000000..fdcd1a4
 +Nunca edites tareas de otras personas, ni `estado/` ni `avisos/`.
 diff --git a/.github/workflows/basilick.yml b/.github/workflows/basilick.yml
 new file mode 100644
-index 0000000..d25d5ac
+index 0000000..fa7fb2f
 --- /dev/null
 +++ b/.github/workflows/basilick.yml
 @@ -0,0 +1,72 @@
 +# Basilick · el repo piensa solo.
-+# En cada push (de cualquier rama: los commits de cada persona son evidencia), corre el motor de SI,
++# En cada push a main (ahí publica reportar), corre el motor de SI. Lee la evidencia de todas las ramas,
 +# que revisa commits, diffs, PRs y reportes, y escribe sus conclusiones en main:
 +#   estado/analisis.json  → lo lee la ventana de gerencia
 +#   avisos/<persona>.md   → lo lee la SI de cada persona al abrir sesión (skill mi-trabajo)
@@ -109,7 +109,7 @@ index 0000000..d25d5ac
 +
 +on:
 +  push:
-+    branches: ["**"]
++    branches: [main] # solo main: reportar publica en main; cuida el saldo de la API
 +    paths-ignore: ["estado/**", "avisos/**"]
 +  workflow_dispatch: {}
 +
@@ -170,7 +170,7 @@ index 0000000..d25d5ac
 +          exit 1
 diff --git a/AGENTS.md b/AGENTS.md
 new file mode 100644
-index 0000000..140110c
+index 0000000..c33bb6c
 --- /dev/null
 +++ b/AGENTS.md
 @@ -0,0 +1,5 @@
@@ -181,7 +181,7 @@ index 0000000..140110c
 +Resumen: al abrir sesión, sigue `.claude/skills/mi-trabajo/SKILL.md`; al cerrarla, sigue `.claude/skills/reportar/SKILL.md`. No edites `estado/` ni `avisos/`: los escribe el motor del repo.
 diff --git a/CLAUDE.md b/CLAUDE.md
 new file mode 100644
-index 0000000..3b8b398
+index 0000000..034ba95
 --- /dev/null
 +++ b/CLAUDE.md
 @@ -0,0 +1,25 @@
