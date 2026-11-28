@@ -67,7 +67,7 @@ Las gráficas de avance las tiene cualquier Jira. **Nuestro valor es que el repo
 
 ### Prioridades (en este orden; no se avanza a la siguiente sin cerrar la anterior)
 1. **URL pública en Vercel** con el dashboard leyendo el repo demo, aunque sea feo. Sin URL no hay entrega.
-2. **Repo demo** (`tiendita-demo`) con datos realistas y commits reales de 3 personas en distintas ramas: un bloqueo entre personas, una incongruencia, una tarea vencida, alguien que va bien y una fase en riesgo.
+2. **Repo demo** (`basilick-demo`) con datos realistas y commits reales de 3 personas en distintas ramas: un bloqueo entre personas, una incongruencia, una tarea vencida, alguien que va bien y una fase en riesgo.
 3. **Motor** funcionando: agente con herramientas y señales que produce `analisis.json` y `avisos/`. Corre desde la GitHub Action del repo demo y desde el botón "Analizar ahora" del dashboard (respaldo). El dashboard pinta el análisis.
 4. **Ciclo de coordinación completo:** la SI de Luis hace `reportar`, la Action corre el motor, aparece un aviso para Ana, la SI de Ana con `mi-trabajo` le dice que ya la desbloquearon, y el dashboard lo refleja. **Es el momento clave del video.**
 5. **Crear el repo inteligente desde la ventana (con límite de tiempo):** "Nuevo proyecto" → la SI planea → se crea el repo desde la plantilla. Arranca **solo después de validar el motor con la API (~4:45)**; si a las **5:45** no funciona en la URL pública, se corta y en el pitch se dice "el gerente lo crea desde la plantilla". Responsable: Líder.
@@ -92,7 +92,7 @@ Las gráficas de avance las tiene cualquier Jira. **Nuestro valor es que el repo
 ## 2.1 Cómo trabaja un equipo con Basilick
 
 **Desarrollador:** casi no cambia su forma de trabajar.
-1. Abre su sesión de SI en el repo. Su SI lee el `CLAUDE.md` y corre `mi-trabajo`, por ejemplo: "Te desbloquearon el pago; además, el repo marca que tu checkout dice 80% sin commits. Empieza por aquí." Luego lo cambia a la rama de la tarea.
+1. Abre su sesión de SI en el repo. Su SI lee el `CLAUDE.md` y corre `mi-trabajo`, por ejemplo: "Luis terminó la API de pagos: ya puedes conectar el formulario; además, el repo marca que tu pantalla de pagos dice 80% sin commits. Empieza por aquí." Luego lo cambia a la rama de la tarea.
 2. Trabaja normal con su SI, en su rama.
 3. Al cerrar, su SI corre `reportar`: actualiza sus tareas según la evidencia, escribe el reporte, hace commit y push. Solo le pregunta "¿algún bloqueo?".
 4. No llena formatos ni tiene juntas de estatus. Si algo no cuadra, **se entera primero**, por su SI.
@@ -161,7 +161,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 | Prio | Entregable | Hecho cuando… |
 |---|---|---|
 | **1** | Dashboard (ventana) en Vercel con URL pública | Abre en incógnito y muestra el proyecto demo leído de GitHub (o del respaldo local) |
-| **2** | Repo demo `tiendita-demo` | Público; 3 personas con sus ramas; commits reales fechados; los 5 casos del §7; skills y workflow de la plantilla instalados |
+| **2** | Repo demo `basilick-demo` | Público; 3 personas con sus ramas; commits reales fechados; los 5 casos del §7; skills y workflow de la plantilla instalados |
 | **3** | Motor | Agente con herramientas + señales; escribe `estado/analisis.json` y `avisos/<persona>.md`; corre en la Action y desde "Analizar ahora"; el dashboard pinta incongruencias, dependencias, riesgo por fase, ayuda, avisos y "evidencia revisada" |
 | **4** | Skills `reportar` y `mi-trabajo` (mínimo) + ciclo completo | Luis reporta → Action → aviso para Ana → la SI de Ana se lo dice al abrir sesión → el dashboard cambia |
 | 5 | "Nuevo proyecto" en la ventana (límite: 4:45–5:45) | En la URL pública: formulario → la SI propone fases y tareas → el gerente aprueba → se crea un repo en GitHub desde la plantilla con su `proyecto.json`. Paso manual aceptado: cargar `ANTHROPIC_API_KEY` como secreto del repo nuevo. |
@@ -189,7 +189,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 ```
  SI de Luis ──reportar──▶ push ─┐
                                  ▼
-                 ┌──────── repo demo (tiendita-demo) ────────┐
+                 ┌──────── repo demo (basilick-demo) ────────┐
                  │ proyecto.json · reportes/ · estado/ · avisos/ │
                  └───────────────┬───────────────────────────┘
           on: push (sin estado/ ni avisos/)
@@ -202,7 +202,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
           ┌──────────────────────┴─────────────────────┐
           ▼                                            ▼
  SI de Ana ──mi-trabajo──▶ lee avisos/ana.md     Dashboard (Vercel) lee estado/
- "Ya te desbloquearon: arranca con el pago"      + botón "Analizar ahora" (mismo motor)
+ "Ya te desbloquearon: conecta el pago"           + botón "Analizar ahora" (mismo motor)
 ```
 
 ### "Nuevo proyecto" (crear el repo inteligente desde la ventana)
@@ -237,7 +237,8 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 ## 7. Datos: repo demo y esquemas
 
 ### El repo demo
-- Es un **repo público aparte**, `tiendita-demo`: "Agencia Nopal construye la app de pedidos de la Tiendita Doña Lupe". Es **una instancia del repo inteligente**: se crea copiando `plantilla/`.
+- Es un **repo público aparte**, `basilick-demo`: **la software factory Mezquite Software entrega a su cliente Ruta Norte Logística el sprint "Pagos y facturación del portal de clientes"**, con fecha comprometida el 4-dic. Basilick es para **empresas de desarrollo**: el demo muestra a un equipo de devs, y el cliente es solo un nombre y una fecha. Es **una instancia del repo inteligente**: se crea copiando `plantilla/`.
+- **Ya está generado:** `bash scripts/crear-demo.sh` crea `../basilick-demo` (24 commits fechados del 16 al 28-nov en 7 ramas) y regenera `respaldo/` con los mismos datos y diffs.
 - Contiene código fuente ficticio mínimo (archivos chicos con sentido), `proyecto.json`, `reportes/`, `estado/`, `avisos/`, `CLAUDE.md`, `.claude/skills/{reportar,mi-trabajo}` y `.github/workflows/basilick.yml`.
 - **Commits reales de 3 personas en ramas distintas**, con fechas de los últimos días (`GIT_AUTHOR_DATE` y `GIT_COMMITTER_DATE`), autoría ficticia por persona, y diffs que tengan sentido (incluido el caso de "commits que no son de la tarea"). La SI genera un script en `scripts/` que construye el historial de una sola vez.
 - El motor identifica a cada persona por **rama** y por **nombre de autor**.
@@ -247,12 +248,12 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 ### Casos que deben existir (todos)
 | Caso | Quién | Cómo se ve en los datos |
 |---|---|---|
-| **Incongruencia** | **Ana** (frontend) | Reporta 80% en el checkout; `ana/checkout` no tiene commits desde hace 4 días ni PR. |
-| **Bloqueo entre personas** | **Luis** (backend) | Su API de pedidos bloquea a Ana (pago en la UI) y a Carla (fotos del catálogo). |
-| **Tarea vencida** | **Luis** | La API de pedidos venció el 26-nov y sigue `en_progreso`. |
-| **Alguien que va bien** | **Carla** (diseño/catálogo) | Commits diarios en `carla/catalogo`, PR abierto, avance congruente. |
-| **Riesgo de fase** | Fase 2 | Con el ritmo actual, la probabilidad de llegar a la `fecha_limite` es baja. **El historial debe traer al menos 10 días con tareas cerradas o PRs mergeados**, para que el Monte Carlo tenga datos. |
-| **Ciclo del video** | Luis → Ana | Luis termina la API y reporta; el motor deja un aviso a Ana: "ya puedes conectar el pago". |
+| **Incongruencia** | **Ana** (frontend) | Reporta 80% en `t-pantalla-pagos`; `ana/pantalla-pagos` no tiene commits desde hace 4 días ni PR, y el último commit es de estilos del header, no de la pantalla. |
+| **Bloqueo entre personas** | **Luis** (backend) | Su API de pagos (`t-api-pagos`) bloquea a Ana (`t-integracion-pagos`) y a Carla (`t-errores-pago`). |
+| **Tarea vencida** | **Luis** | `t-api-pagos` venció el 26-nov y sigue `en_progreso`. |
+| **Alguien que va bien** | **Carla** (UI y design system) | Commits casi diarios en `carla/design-system`, avance congruente. |
+| **Riesgo de fase** | Fase 2 | 10 días de historial; el Monte Carlo da 0% de llegar al 4-dic (P50 12-dic). |
+| **Ciclo del video** | Luis → Ana | Luis termina la API de pagos y reporta; el motor deja un aviso a Ana: "ya puedes conectar el formulario de pago". |
 
 ### Esquema de `proyecto.json`
 Reglas:
@@ -262,102 +263,31 @@ Reglas:
 - `evidencia`: rama y PR.
 - JSON con 2 espacios y una propiedad por línea.
 
+**El ejemplo completo y vigente es [`respaldo/proyecto.json`](respaldo/proyecto.json)**. Lo genera `scripts/crear-demo.sh` y no se duplica aquí para que no se desincronice. Forma de una tarea:
+
 ```json
 {
-  "proyecto": {
-    "id": "tiendita-dona-lupe",
-    "nombre": "App de pedidos — Tiendita Doña Lupe",
-    "agencia": "Agencia Nopal",
-    "meta": "Que los clientes del barrio pidan por web y la tienda vea los pedidos en una sola pantalla.",
-    "fecha_inicio": "2026-11-16",
-    "fecha_entrega": "2026-12-11"
-  },
-  "fases": [
-    { "id": "f1", "nombre": "Descubrimiento", "fecha_limite": "2026-11-20", "compuerta": "Doña Lupe aprueba catálogo inicial y flujo de pedido." },
-    { "id": "f2", "nombre": "Construcción",   "fecha_limite": "2026-12-04", "compuerta": "Un cliente hace un pedido de punta a punta en pruebas." },
-    { "id": "f3", "nombre": "Lanzamiento",    "fecha_limite": "2026-12-11", "compuerta": "La tienda recibe pedidos reales 3 días sin incidentes." }
-  ],
-  "personas": [
-    { "id": "ana",   "nombre": "Ana Torres",   "autor_git": "Ana Torres",   "rol": "Frontend" },
-    { "id": "luis",  "nombre": "Luis Ramírez", "autor_git": "Luis Ramírez", "rol": "Backend" },
-    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "Diseño y catálogo" }
-  ],
-  "tareas": [
-    {
-      "id": "t-api-pedidos",
-      "titulo": "API de pedidos",
-      "fase": "f2",
-      "dueno": "luis",
-      "fecha_limite": "2026-11-26",
-      "estado": "en_progreso",
-      "avance": 50,
-      "bloqueada_por": [],
-      "nota_bloqueo": null,
-      "evidencia": { "rama": "luis/api-pedidos", "pr": null },
-      "ultimo_reporte": "2026-11-27"
-    },
-    {
-      "id": "t-checkout",
-      "titulo": "Pantalla de carrito y checkout",
-      "fase": "f2",
-      "dueno": "ana",
-      "fecha_limite": "2026-11-30",
-      "estado": "en_progreso",
-      "avance": 80,
-      "bloqueada_por": [],
-      "nota_bloqueo": null,
-      "evidencia": { "rama": "ana/checkout", "pr": null },
-      "ultimo_reporte": "2026-11-27"
-    },
-    {
-      "id": "t-pago-ui",
-      "titulo": "Conectar el pago en la UI",
-      "fase": "f2",
-      "dueno": "ana",
-      "fecha_limite": "2026-12-02",
-      "estado": "bloqueada",
-      "avance": 10,
-      "bloqueada_por": ["t-api-pedidos"],
-      "nota_bloqueo": "Necesito el endpoint de crear pedido.",
-      "evidencia": { "rama": "ana/pago-ui", "pr": null },
-      "ultimo_reporte": "2026-11-27"
-    },
-    {
-      "id": "t-catalogo",
-      "titulo": "Catálogo con precios y categorías",
-      "fase": "f2",
-      "dueno": "carla",
-      "fecha_limite": "2026-11-29",
-      "estado": "en_progreso",
-      "avance": 75,
-      "bloqueada_por": [],
-      "nota_bloqueo": null,
-      "evidencia": { "rama": "carla/catalogo", "pr": 4 },
-      "ultimo_reporte": "2026-11-28"
-    },
-    {
-      "id": "t-fotos",
-      "titulo": "Subir fotos de productos",
-      "fase": "f2",
-      "dueno": "carla",
-      "fecha_limite": "2026-12-01",
-      "estado": "bloqueada",
-      "avance": 0,
-      "bloqueada_por": ["t-api-pedidos"],
-      "nota_bloqueo": "Falta el endpoint de imágenes en la API.",
-      "evidencia": { "rama": "carla/fotos", "pr": null },
-      "ultimo_reporte": "2026-11-28"
-    }
-  ]
+  "id": "t-api-pagos",
+  "titulo": "API de pagos: cobros y facturas",
+  "fase": "f2",
+  "dueno": "luis",
+  "fecha_limite": "2026-11-26",
+  "estado": "en_progreso",
+  "avance": 50,
+  "bloqueada_por": [],
+  "nota_bloqueo": null,
+  "evidencia": { "rama": "luis/api-pagos", "pr": null },
+  "ultimo_reporte": "2026-11-27"
 }
 ```
+El objeto `proyecto` tiene `id`, `nombre`, `agencia`, `cliente` (opcional), `meta`, `fecha_inicio` y `fecha_entrega`. Cada fase tiene `id`, `nombre`, `fecha_limite` y `compuerta`. Cada persona tiene `id`, `nombre`, `autor_git` y `rol`.
 
 ### Formato de reporte: `reportes/AAAA-MM-DD-<persona>.md`
 ```markdown
 ---
 persona: ana
 fecha: 2026-11-27
-tareas: [t-checkout, t-pago-ui]
+tareas: [t-pantalla-pagos, t-integracion-pagos]
 ---
 ## Lo que hice
 - …
@@ -375,10 +305,10 @@ tareas: [t-checkout, t-pago-ui]
   "estado_general": "en_tiempo | en_riesgo | atrasado",
   "resumen": "2–3 frases para gerencia.",
   "incongruencias": [
-    { "persona": "ana", "tarea": "t-checkout", "reportado": "80%", "evidencia": "0 commits y sin PR en 4 días", "lectura": "…" }
+    { "persona": "ana", "tarea": "t-pantalla-pagos", "reportado": "80%", "evidencia": "0 commits y sin PR en 4 días", "lectura": "…" }
   ],
   "dependencias": [
-    { "bloquea": "luis", "a": ["ana", "carla"], "tareas": ["t-pago-ui", "t-fotos"], "impacto": "…" }
+    { "bloquea": "luis", "a": ["ana", "carla"], "tareas": ["t-integracion-pagos", "t-errores-pago"], "impacto": "…" }
   ],
   "riesgo_fases": [
     { "fase": "f2", "fecha_limite": "2026-12-04", "probabilidad_a_tiempo": 0.16, "p50": "2026-12-08", "p85": "2026-12-12", "por_que": "…" }
@@ -406,8 +336,8 @@ para: ana
 generado: 2026-11-28T17:05:00-07:00
 prioridad: alta
 ---
-- t-api-pedidos quedó hecha (Luis, commit 9a8b7c6). **t-pago-ui ya no está bloqueada**: arranca por ahí.
-- t-checkout: reportas 80% pero no hay commits en 4 días. Si ya avanzaste, sube tu rama; si estás atorada, dilo en tu reporte.
+- t-api-pagos quedó hecha (Luis, commit 9a8b7c6). **t-integracion-pagos ya no está bloqueada**: arranca por ahí.
+- t-pantalla-pagos: reportas 80% pero no hay commits en 4 días. Si ya avanzaste, sube tu rama; si estás atorada, dilo en tu reporte.
 ```
 
 ### Skills de la plantilla
@@ -480,7 +410,7 @@ prioridad: alta
 |---|---|---|---|---|
 | **Líder** | `sinaloa10` | _pendiente_ | ✅ confirmado | **Encargado técnico de todo el proyecto y alineador del producto** (§10.1): dueño de la arquitectura, de los contratos de §7 y de `main`; revisa y aprueba los PRs; decide cualquier cambio de producto; vigila los hitos. **Trabajo propuesto tras el replanteo (15:40):** el **motor** (`motor/`: señales, herramientas, agente, esquema, cli). |
 | **A** | `jc7c6j4vyc-stack` (dueño del repo) | Omar Chacón | ✅ confirmado | **Prio 1:** Next.js + deploy en Vercel ya (tiene acceso al repo para conectarlo). Luego la **ventana**: lectura de `estado/analisis.json`, tarjetas, "evidencia revisada", botones "Actualizar" y "Analizar ahora" (`api/analisis` llamando al motor). Al final: video. *Reasignado tras el replanteo de las 15:40: `senales.ts` y `si.ts` pasan al motor (Líder). Confirmar con Omar.* |
-| **B** | `4radM` | _pendiente_ | ❌ pendiente | **Prio 2:** repo demo `tiendita-demo` (script de historial, ramas, commits fechados con diffs con sentido, los 6 casos), `respaldo/`. Luego **Prio 4:** `plantilla/` (skills `reportar` y `mi-trabajo`, workflow de la Action) instalada en el repo demo, y el ciclo completo. Además: README con diagrama, párrafo, chequeo R2. |
+| **B** | `4radM` | _pendiente_ | ❌ pendiente | **Prio 2:** repo demo `basilick-demo` (script de historial, ramas, commits fechados con diffs con sentido, los 6 casos), `respaldo/`. Luego **Prio 4:** `plantilla/` (skills `reportar` y `mi-trabajo`, workflow de la Action) instalada en el repo demo, y el ciclo completo. Además: README con diagrama, párrafo, chequeo R2. |
 
 Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como prefijo).
 
@@ -526,7 +456,7 @@ Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como pref
 | | | Script del repo demo y `respaldo/` | B |
 | ✅ **4:00** | **Hito 1** | **URL pública leyendo el demo** (respaldo si el repo demo aún no está) | — |
 | **4:00 – 5:30** | **Motor + demo** | Agente con las 4 herramientas, salida JSON, `cli.ts` que escribe `estado/` y `avisos/` | Líder |
-| | | `tiendita-demo` público con historial y casos; workflow de la Action instalado; secreto cargado | B |
+| | | `basilick-demo` público con historial y casos; workflow de la Action instalado; secreto cargado | B |
 | | | La ventana pinta `analisis.json` y "evidencia revisada"; "Analizar ahora" llama al motor | A |
 | ✅ **5:30** | **Hito 2** | **La Action corre el motor en el repo demo, escribe `analisis.json` y `avisos/`, y el dashboard lo muestra.** El motor dice las 4 frases clave. | — |
 | **5:30 – 6:15** | **Ciclo de coordinación** | `reportar` y `mi-trabajo` en el repo demo; prueba completa: Luis reporta → Action → aviso a Ana → `mi-trabajo` de Ana → dashboard. Ensayo del guion. Chequeo R2. | B + Líder prueban · A pule y corrige errores |
@@ -543,7 +473,7 @@ Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como pref
    - Luis cierra sesión y su SI hace `reportar`, con push.
    - La Action corre el motor (se puede acelerar en la edición).
    - Aparece `avisos/ana.md`.
-   - Ana abre su sesión y su SI le dice: "Ya te desbloquearon, arranca con el pago".
+   - Ana abre su sesión y su SI le dice: "Ya te desbloquearon: conecta el formulario de pago con la API".
    - El dashboard cambia. "Nadie habló con nadie. Nadie llenó formatos."
 5. **1:45–2:00 · Cierre:** la frase del pitch (§2).
 
@@ -551,7 +481,7 @@ Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como pref
 
 ## 12. Checklist de entrega final
 
-- [ ] Este repo y `tiendita-demo` son **públicos**; `main` actualizado.
+- [ ] Este repo y `basilick-demo` son **públicos**; `main` actualizado.
 - [ ] La URL pública de Vercel abre en incógnito y en el celular.
 - [ ] La Action del repo demo corre en cada push y escribe `estado/analisis.json` y `avisos/` (se ve en el historial del repo).
 - [ ] El análisis muestra incongruencia (Ana), dependencias (Luis bloquea a 2), tarea vencida, riesgo de la fase 2, ayuda, avisos (primero la persona), Carla yendo bien y "evidencia revisada".
@@ -596,4 +526,5 @@ Solo `sinaloa10` agrega entradas (o una SI por instrucción explícita suya). Fo
   - 🟡 Competencia y precios: opcional, un párrafo en el README si sobra tiempo.
   - La propuesta se mueve a `propuestas/omar-producto.md`.
 - 16:05 — **El gerente crea el repo inteligente desde la ventana ("Nuevo proyecto"): la SI planea fases y tareas y se crea el repo desde la plantilla.** Límite de tiempo: arranca tras validar el motor (~4:45), y si a las 5:45 no funciona en la URL pública, se corta. Lo hace el Líder. — Cubre el pilar "planear" del reto y completa la historia: el gerente planea con la SI, las SI del equipo trabajan y reportan, el repo da seguimiento.
+- 16:30 — **El demo cambia de "tiendita" a una software factory:** Mezquite Software entrega a su cliente Ruta Norte Logística el sprint "Pagos y facturación del portal de clientes"; el repo demo se llama `basilick-demo`. — Basilick es para empresas de desarrollo; el demo debe mostrar a un equipo de devs, no el negocio del cliente.
 - 16:05 — Se agrega el §2.1 "Cómo trabaja un equipo con Basilick" (roles y respuestas para los jueces). README y video deben decir lo mismo.
