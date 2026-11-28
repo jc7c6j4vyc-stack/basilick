@@ -1,0 +1,46 @@
+{
+  "generado": "2026-11-28T15:00:00-06:00",
+  "ramas": [
+    {
+      "rama": "luis/api-pedidos",
+      "existe": true,
+      "commits": [
+        { "sha": "a1f3c21", "autor": "Luis Ramírez", "fecha": "2026-11-25T18:10:00-06:00", "mensaje": "agrega modelo de pedido" },
+        { "sha": "9be0d44", "autor": "Luis Ramírez", "fecha": "2026-11-22T12:30:00-06:00", "mensaje": "estructura inicial de la API de pedidos" }
+      ]
+    },
+    {
+      "rama": "ana/checkout",
+      "existe": true,
+      "commits": [
+        { "sha": "4c7e912", "autor": "Ana Torres", "fecha": "2026-11-24T17:45:00-06:00", "mensaje": "agrega pantalla de carrito" },
+        { "sha": "1d2a8f0", "autor": "Ana Torres", "fecha": "2026-11-21T11:05:00-06:00", "mensaje": "maqueta del checkout" }
+      ]
+    },
+    {
+      "rama": "ana/pago-ui",
+      "existe": true,
+      "commits": [
+        { "sha": "7aa9b13", "autor": "Ana Torres", "fecha": "2026-11-23T16:20:00-06:00", "mensaje": "botón de pago sin conectar" }
+      ]
+    },
+    {
+      "rama": "carla/catalogo",
+      "existe": true,
+      "commits": [
+        { "sha": "e5f6a70", "autor": "Carla Méndez", "fecha": "2026-11-28T10:15:00-06:00", "mensaje": "agrega categorías al catálogo" },
+        { "sha": "c3d4e59", "autor": "Carla Méndez", "fecha": "2026-11-27T13:40:00-06:00", "mensaje": "agrega precios por producto" },
+        { "sha": "b2c3d48", "autor": "Carla Méndez", "fecha": "2026-11-26T12:00:00-06:00", "mensaje": "lista de productos del catálogo" },
+        { "sha": "a0b1c27", "autor": "Carla Méndez", "fecha": "2026-11-25T09:30:00-06:00", "mensaje": "estructura del catálogo" }
+      ]
+    },
+    {
+      "rama": "carla/fotos",
+      "existe": false,
+      "commits": []
+    }
+  ],
+  "prs": [
+    { "numero": 4, "titulo": "Catálogo con precios y categorías", "rama": "carla/catalogo", "estado": "open", "autor": "Carla Méndez", "creado": "2026-11-27T14:00:00-06:00" }
+  ]
+}

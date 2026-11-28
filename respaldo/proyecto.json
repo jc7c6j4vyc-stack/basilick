@@ -1,0 +1,136 @@
+{
+  "proyecto": {
+    "id": "tiendita-dona-lupe",
+    "nombre": "App de pedidos — Tiendita Doña Lupe",
+    "agencia": "Agencia Nopal",
+    "meta": "Que los clientes del barrio pidan por web y la tienda vea los pedidos en una sola pantalla.",
+    "fecha_inicio": "2026-11-16",
+    "fecha_entrega": "2026-12-11"
+  },
+  "fases": [
+    {
+      "id": "f1",
+      "nombre": "Descubrimiento",
+      "fecha_limite": "2026-11-20",
+      "compuerta": "Doña Lupe aprueba catálogo inicial y flujo de pedido."
+    },
+    {
+      "id": "f2",
+      "nombre": "Construcción",
+      "fecha_limite": "2026-12-04",
+      "compuerta": "Un cliente hace un pedido de punta a punta en pruebas."
+    },
+    {
+      "id": "f3",
+      "nombre": "Lanzamiento",
+      "fecha_limite": "2026-12-11",
+      "compuerta": "La tienda recibe pedidos reales 3 días sin incidentes."
+    }
+  ],
+  "personas": [
+    {
+      "id": "ana",
+      "nombre": "Ana Torres",
+      "autor_git": "Ana Torres",
+      "rol": "Frontend"
+    },
+    {
+      "id": "luis",
+      "nombre": "Luis Ramírez",
+      "autor_git": "Luis Ramírez",
+      "rol": "Backend"
+    },
+    {
+      "id": "carla",
+      "nombre": "Carla Méndez",
+      "autor_git": "Carla Méndez",
+      "rol": "Diseño y catálogo"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "t-api-pedidos",
+      "titulo": "API de pedidos",
+      "fase": "f2",
+      "dueno": "luis",
+      "fecha_limite": "2026-11-26",
+      "estado": "en_progreso",
+      "avance": 50,
+      "bloqueada_por": [],
+      "nota_bloqueo": null,
+      "evidencia": {
+        "rama": "luis/api-pedidos",
+        "pr": null
+      },
+      "ultimo_reporte": "2026-11-27"
+    },
+    {
+      "id": "t-checkout",
+      "titulo": "Pantalla de carrito y checkout",
+      "fase": "f2",
+      "dueno": "ana",
+      "fecha_limite": "2026-11-30",
+      "estado": "en_progreso",
+      "avance": 80,
+      "bloqueada_por": [],
+      "nota_bloqueo": null,
+      "evidencia": {
+        "rama": "ana/checkout",
+        "pr": null
+      },
+      "ultimo_reporte": "2026-11-27"
+    },
+    {
+      "id": "t-pago-ui",
+      "titulo": "Conectar el pago en la UI",
+      "fase": "f2",
+      "dueno": "ana",
+      "fecha_limite": "2026-12-02",
+      "estado": "bloqueada",
+      "avance": 10,
+      "bloqueada_por": [
+        "t-api-pedidos"
+      ],
+      "nota_bloqueo": "Necesito el endpoint de crear pedido.",
+      "evidencia": {
+        "rama": "ana/pago-ui",
+        "pr": null
+      },
+      "ultimo_reporte": "2026-11-27"
+    },
+    {
+      "id": "t-catalogo",
+      "titulo": "Catálogo con precios y categorías",
+      "fase": "f2",
+      "dueno": "carla",
+      "fecha_limite": "2026-11-29",
+      "estado": "en_progreso",
+      "avance": 75,
+      "bloqueada_por": [],
+      "nota_bloqueo": null,
+      "evidencia": {
+        "rama": "carla/catalogo",
+        "pr": 4
+      },
+      "ultimo_reporte": "2026-11-28"
+    },
+    {
+      "id": "t-fotos",
+      "titulo": "Subir fotos de productos",
+      "fase": "f2",
+      "dueno": "carla",
+      "fecha_limite": "2026-12-01",
+      "estado": "bloqueada",
+      "avance": 0,
+      "bloqueada_por": [
+        "t-api-pedidos"
+      ],
+      "nota_bloqueo": "Falta el endpoint de imágenes en la API.",
+      "evidencia": {
+        "rama": "carla/fotos",
+        "pr": null
+      },
+      "ultimo_reporte": "2026-11-28"
+    }
+  ]
+}
