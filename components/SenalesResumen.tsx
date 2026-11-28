@@ -6,7 +6,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
   const n = (id: string) => nombres[id] ?? id;
   const incong = s.tareas.filter((t) => t.incongruencia);
   const vencidas = s.tareas.filter((t) => t.vencida);
-  const fases = s.fases.filter((f) => f.en_riesgo);
+  const fases = s.fases.filter((f) => f.probabilidad_a_tiempo != null);
   const bien = s.personas.filter((p) => p.va_bien);
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -27,20 +27,29 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
           </p>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Vencidas y riesgo de fase (señal)" tono="ambar">
-        {vencidas.length === 0 && fases.length === 0 && <p className="text-slate-500">Sin vencimientos ni fases en riesgo.</p>}
+      <Tarjeta titulo="Tareas vencidas (señal)" tono="ambar">
+        {vencidas.length === 0 && <p className="text-slate-500">Sin tareas vencidas.</p>}
         {vencidas.map((t) => (
           <p key={t.tarea}>
             <b>{t.titulo}</b> ({n(t.dueno)}) venció el {t.fecha_limite} y sigue {t.estado.replace("_", " ")}.
           </p>
         ))}
+      </Tarjeta>
+      <Tarjeta titulo="Probabilidad de llegar a tiempo por fase (señal)" tono="ambar">
+        {fases.length === 0 && <p className="text-slate-500">Sin historial suficiente para proyectar.</p>}
         {fases.map((f) => (
-          <p key={f.fase}>
-            <b>
-              {f.nombre} ({f.fase})
-            </b>
-            : {f.avance_promedio}% de avance; a este ritmo termina {f.proyeccion ?? "sin fecha"}, límite {f.fecha_limite}.
-          </p>
+          <div key={f.fase}>
+            <p>
+              <b>
+                {f.nombre} ({f.fase})
+              </b>
+              : <span className="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">{Math.round((f.probabilidad_a_tiempo ?? 0) * 100)}% a tiempo</span>
+            </p>
+            <p className="text-slate-600">
+              Límite {f.fecha_limite} · P50 {f.p50 ?? "—"} · P85 {f.p85 ?? "—"}
+            </p>
+            {f.advertencia_prediccion && <p className="text-xs text-amber-700">{f.advertencia_prediccion}</p>}
+          </div>
         ))}
       </Tarjeta>
       <Tarjeta titulo="Va bien (señal)" tono="verde">
