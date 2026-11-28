@@ -1,0 +1,18 @@
+commit 016f1fc
+Autor: Ana Torres
+Fecha: 2026-11-24T17:45:00-06:00
+
+    ajusta estilos del header
+
+---
+ src/web/layout/header.css | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/web/layout/header.css b/src/web/layout/header.css
+new file mode 100644
+index 0000000..8b5e00e
+--- /dev/null
++++ b/src/web/layout/header.css
+@@ -0,0 +1,2 @@
++header { background: #14324a; color: white; padding: 12px; }
++header .logo { font-weight: 700; }

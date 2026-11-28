@@ -1,0 +1,19 @@
+commit 045f92b
+Autor: Luis Ramírez
+Fecha: 2026-11-19T10:15:00-06:00
+
+    estructura inicial de la API de pagos
+
+---
+ src/api/servidor.ts | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/api/servidor.ts b/src/api/servidor.ts
+new file mode 100644
+index 0000000..4601336
+--- /dev/null
++++ b/src/api/servidor.ts
+@@ -0,0 +1,3 @@
++// API de pagos del portal de Ruta Norte
++import express from 'express';
++export const app = express();

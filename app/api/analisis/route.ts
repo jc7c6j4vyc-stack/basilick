@@ -3,7 +3,7 @@ import { cargarDatos } from "@/lib/datos";
 import { calcularSenales } from "@/lib/senales";
 import { analizarConSI, ErrorSI, MODELO_SI } from "@/lib/si";
 
-export const maxDuration = 60;
+export const maxDuration = 300; // el motor investiga con varias rondas de herramientas
 export const dynamic = "force-dynamic";
 
 export async function POST() {

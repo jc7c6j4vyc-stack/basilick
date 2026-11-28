@@ -6,6 +6,7 @@ export interface Proyecto {
   id: string;
   nombre: string;
   agencia: string;
+  cliente?: string;
   meta: string;
   fecha_inicio: string; // AAAA-MM-DD
   fecha_entrega: string;
@@ -103,8 +104,19 @@ export interface AnalisisSI {
   resumen: string;
   incongruencias: { persona: string; tarea: string; reportado: string; evidencia: string; lectura: string }[];
   dependencias: { bloquea: string; a: string[]; tareas: string[]; impacto: string }[];
-  riesgo_fases: { fase: string; fecha_limite: string; proyeccion: string; por_que: string }[];
+  riesgo_fases: {
+    fase: string;
+    fecha_limite: string;
+    proyeccion: string;
+    por_que: string;
+    probabilidad_a_tiempo?: number; // 0..1 (Monte Carlo); -1 si no hay dato
+    p50?: string;
+    p85?: string;
+  }[];
   necesitan_ayuda: { persona: string; por_que: string; sugerencia: string }[];
   avisos: { orden: number; a: string; tipo: "persona" | "gerencia"; mensaje: string; condicion?: string }[];
   va_bien: { persona: string; por_que: string }[];
+  // Los agrega el motor en código (no la SI):
+  evidencia_revisada?: { herramienta: string; objetivo: string; hallazgo: string }[];
+  rondas?: number;
 }

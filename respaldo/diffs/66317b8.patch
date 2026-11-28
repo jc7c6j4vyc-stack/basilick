@@ -1,0 +1,20 @@
+commit 66317b8
+Autor: Luis Ramírez
+Fecha: 2026-11-18T11:45:00-06:00
+
+    contrato OpenAPI de facturas y estados de cobro
+
+---
+ src/api/openapi.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/api/openapi.yaml b/src/api/openapi.yaml
+index 9162ea2..3c61120 100644
+--- a/src/api/openapi.yaml
++++ b/src/api/openapi.yaml
+@@ -2,3 +2,5 @@ openapi: 3.1.0
+ info: { title: API de pagos Ruta Norte, version: 0.1.0 }
+ paths:
+   /cobros: { post: { summary: Crear cobro de un envío } }
++  /facturas/{id}: { get: { summary: Descargar factura del cobro } }
++  /cobros/{id}/estado: { get: { summary: Estado del cobro (pagado, rechazado, pendiente) } }

@@ -1,0 +1,20 @@
+commit 4d73fc1
+Autor: Carla Méndez
+Fecha: 2026-11-17T12:10:00-06:00
+
+    diseño de pagos aprobado por el cliente
+
+---
+ docs/diseno-pagos.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/diseno-pagos.md b/docs/diseno-pagos.md
+index e94c7cd..d2fa0ab 100644
+--- a/docs/diseno-pagos.md
++++ b/docs/diseno-pagos.md
+@@ -2,3 +2,5 @@
+ 1. Lista de envíos por pagar.
+ 2. Formulario de pago con tarjeta.
+ 3. Confirmación y descarga de factura.
++
++Aprobado por Ruta Norte el 17-nov: agregar pago con transferencia (SPEI).

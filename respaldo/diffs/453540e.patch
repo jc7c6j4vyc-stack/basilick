@@ -1,0 +1,18 @@
+commit 453540e
+Autor: Luis Ramírez
+Fecha: 2026-11-25T18:10:00-06:00
+
+    valida payload de cobro (sin terminar)
+
+---
+ src/api/cobros.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/api/cobros.ts b/src/api/cobros.ts
+index 1d5cb6a..41bb1d3 100644
+--- a/src/api/cobros.ts
++++ b/src/api/cobros.ts
+@@ -1 +1,3 @@
+ export interface Cobro { id: string; envio: string; monto: number; estado: 'pendiente' | 'pagado' | 'rechazado'; }
++// TODO: integrar pasarela y responder POST /cobros (falta) y códigos de error de rechazo
++export function validarCobro(c: Partial<Cobro>) { if (!c.monto || c.monto <= 0) throw new Error('monto inválido'); }

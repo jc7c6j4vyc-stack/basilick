@@ -1,0 +1,17 @@
+commit 3343508
+Autor: Carla Méndez
+Fecha: 2026-11-19T09:30:00-06:00
+
+    tokens de color y espaciado del design system
+
+---
+ src/ui/tokens.css | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/ui/tokens.css b/src/ui/tokens.css
+new file mode 100644
+index 0000000..eef7b35
+--- /dev/null
++++ b/src/ui/tokens.css
+@@ -0,0 +1 @@
++:root { --color-primario: #14324a; --radio: 8px; }

@@ -1,0 +1,17 @@
+commit a066d6d
+Autor: Luis Ramírez
+Fecha: 2026-11-23T12:40:00-06:00
+
+    modelo de cobro
+
+---
+ src/api/cobros.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/api/cobros.ts b/src/api/cobros.ts
+new file mode 100644
+index 0000000..1d5cb6a
+--- /dev/null
++++ b/src/api/cobros.ts
+@@ -0,0 +1 @@
++export interface Cobro { id: string; envio: string; monto: number; estado: 'pendiente' | 'pagado' | 'rechazado'; }

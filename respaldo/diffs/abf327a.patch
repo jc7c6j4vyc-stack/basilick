@@ -1,0 +1,381 @@
+commit abf327a
+Autor: Luis Ramírez
+Fecha: 2026-11-16T09:00:00-06:00
+
+    arranca el sprint de pagos: plan, plantilla de repo inteligente y estructura
+
+---
+ .claude/skills/mi-trabajo/SKILL.md |  20 ++++++
+ .claude/skills/reportar/SKILL.md   |  39 ++++++++++++
+ .github/workflows/basilick.yml     |  72 +++++++++++++++++++++
+ AGENTS.md                          |   5 ++
+ CLAUDE.md                          |  25 ++++++++
+ README.md                          |   7 ++
+ avisos/.gitkeep                    |   0
+ estado/.gitkeep                    |   0
+ package.json                       |   1 +
+ proyecto.json                      | 127 +++++++++++++++++++++++++++++++++++++
+ reportes/.gitkeep                  |   0
+ src/README.md                      |   1 +
+ 12 files changed, 297 insertions(+)
+
+diff --git a/.claude/skills/mi-trabajo/SKILL.md b/.claude/skills/mi-trabajo/SKILL.md
+new file mode 100644
+index 0000000..e837bdf
+--- /dev/null
++++ b/.claude/skills/mi-trabajo/SKILL.md
+@@ -0,0 +1,20 @@
++---
++name: mi-trabajo
++description: Al abrir sesión en un repositorio inteligente (Basilick). Lee los avisos que el repo dejó para tu persona y sus tareas, y le dice en pocas líneas qué cambió y por dónde empezar. Úsalo al inicio de cada sesión o cuando la persona pregunte "¿qué me toca?".
++---
++
++# mi-trabajo
++
++1. **Ponte al día con el repo:** `git fetch origin && git checkout main && git pull --rebase origin main`.
++2. **Identifica a tu persona:** `git config user.name` contra `personas[].autor_git` en `proyecto.json`. Si no coincide, pregúntale quién es.
++3. **Lee lo que el repo dejó para ella:**
++   - `avisos/<persona>.md` (lo escribe el motor; es lo primero que importa).
++   - Sus tareas en `proyecto.json` (estado, avance, fecha límite, `bloqueada_por`).
++   - Si existe, en `estado/analisis.json`: `resumen` y lo que mencione a tu persona.
++4. **Díselo en 3 a 5 líneas**, en este orden:
++   - Qué cambió para ella (p. ej. "Luis terminó la API de pagos: **t-integracion-pagos ya no está bloqueada**").
++   - Qué le está marcando el repo (incongruencias, vencimientos) y qué hacer al respecto.
++   - Por dónde empezar hoy y por qué.
++5. **Propón cambiarte a la rama de esa tarea** (`git checkout <evidencia.rama>`; si no existe, `git checkout -b <evidencia.rama>`), y arranca cuando acepte.
++
++No edites `avisos/` ni `estado/`. Si la persona no está de acuerdo con un aviso, que lo explique en su reporte al cerrar sesión.
+diff --git a/.claude/skills/reportar/SKILL.md b/.claude/skills/reportar/SKILL.md
+new file mode 100644
+index 0000000..fdcd1a4
+--- /dev/null
++++ b/.claude/skills/reportar/SKILL.md
+@@ -0,0 +1,39 @@
++---
++name: reportar
++description: Al cerrar sesión en un repositorio inteligente (Basilick). Actualiza en proyecto.json solo las tareas de tu persona según la evidencia, escribe su reporte del día y hace commit y push. Úsalo cuando la persona diga que termina, cierra sesión o pide "reporta".
++---
++
++# reportar
++
++Objetivo: que el avance quede en el repo como subproducto del trabajo, sin que la persona llene formatos.
++
++1. **Identifica a tu persona:** `git config user.name` contra `personas[].autor_git` en `proyecto.json` (de `main`).
++2. **Guarda su trabajo:** si hay cambios en la rama de la tarea, haz commit en español (qué se hizo, concreto) y `git push origin <rama>`.
++3. **Revisa la evidencia de la sesión:** `git log origin/main..HEAD --oneline` y `git diff --stat` de lo hecho hoy. Decide, por cada tarea de tu persona:
++   - `avance`: lo que respalda la evidencia. Si no hubo commits, no sube. `hecha` ⇒ `100`.
++   - `estado`: `pendiente | en_progreso | bloqueada | hecha`.
++   - `evidencia`: rama y PR si existe.
++4. **Pregunta una sola línea:** "¿Algún bloqueo o algo que deba saber el equipo?". Si hay bloqueo, ponlo en `bloqueada_por` (ids de tareas) y `nota_bloqueo`.
++5. **Actualiza el repo en `main`:**
++   ```bash
++   git checkout main && git pull --rebase origin main
++   ```
++   - En `proyecto.json` edita **solo las tareas cuyo `dueno` es tu persona**: `estado`, `avance`, `bloqueada_por`, `nota_bloqueo`, `evidencia`, `ultimo_reporte` (fecha de hoy). JSON con 2 espacios, una propiedad por línea.
++   - Escribe `reportes/AAAA-MM-DD-<persona>.md`:
++     ```markdown
++     ---
++     persona: <id>
++     fecha: AAAA-MM-DD
++     tareas: [<ids>]
++     ---
++     ## Lo que hice
++     - …
++     ## Qué sigue
++     - …
++     ## Bloqueos
++     - Ninguno / descripción concreta + a quién necesito
++     ```
++6. **Commit y push:** `git add proyecto.json reportes/ && git commit -m "reporta avance de <persona>: <resumen corto>" && git push origin main`. Si el push falla, `git pull --rebase origin main` y reintenta.
++7. **Vuelve a la rama de trabajo** y dile a la persona en una línea qué quedó reportado. El repo correrá su motor en unos segundos y dejará avisos para quien corresponda.
++
++Nunca edites tareas de otras personas, ni `estado/` ni `avisos/`.
+diff --git a/.github/workflows/basilick.yml b/.github/workflows/basilick.yml
+new file mode 100644
+index 0000000..d25d5ac
+--- /dev/null
++++ b/.github/workflows/basilick.yml
+@@ -0,0 +1,72 @@
++# Basilick · el repo piensa solo.
++# En cada push (de cualquier rama: los commits de cada persona son evidencia), corre el motor de SI,
++# que revisa commits, diffs, PRs y reportes, y escribe sus conclusiones en main:
++#   estado/analisis.json  → lo lee la ventana de gerencia
++#   avisos/<persona>.md   → lo lee la SI de cada persona al abrir sesión (skill mi-trabajo)
++#
++# Requisitos en este repo: Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY.
++# No entra en bucle: ignora cambios en estado/ y avisos/, y los push hechos con GITHUB_TOKEN no disparan workflows.
++
++name: Basilick · motor de SI
++
++on:
++  push:
++    branches: ["**"]
++    paths-ignore: ["estado/**", "avisos/**"]
++  workflow_dispatch: {}
++
++permissions:
++  contents: write
++  pull-requests: read
++
++concurrency:
++  group: basilick-motor
++  cancel-in-progress: true
++
++jobs:
++  analizar:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - name: Repo del proyecto (main)
++        uses: actions/checkout@v4
++        with:
++          ref: main
++          fetch-depth: 0
++
++      - name: Motor de Basilick
++        uses: actions/checkout@v4
++        with:
++          repository: jc7c6j4vyc-stack/basilick
++          ref: main
++          path: .basilick
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 20
++          cache: npm
++          cache-dependency-path: .basilick/package-lock.json
++
++      - name: Instalar motor
++        working-directory: .basilick
++        run: npm ci --no-audit --no-fund
++
++      - name: Correr motor de SI
++        working-directory: .basilick
++        env:
++          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
++          GITHUB_TOKEN: ${{ github.token }}
++        run: npx tsx motor/cli.ts --dir "$GITHUB_WORKSPACE"
++
++      - name: Guardar análisis y avisos en el repo
++        run: |
++          git config user.name "Basilick SI"
++          git config user.email "basilick-si@users.noreply.github.com"
++          git add estado avisos
++          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
++          git commit -m "SI: actualiza análisis y avisos (${GITHUB_SHA::7}) [skip ci]"
++          for i in 1 2 3; do
++            git pull --rebase origin main && git push origin HEAD:main && exit 0
++            sleep 3
++          done
++          exit 1
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..140110c
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,5 @@
++# AGENTS.md
++
++Este es un repositorio inteligente (Basilick). Las instrucciones para cualquier agente de código están en [CLAUDE.md](CLAUDE.md): léelo completo antes de actuar.
++
++Resumen: al abrir sesión, sigue `.claude/skills/mi-trabajo/SKILL.md`; al cerrarla, sigue `.claude/skills/reportar/SKILL.md`. No edites `estado/` ni `avisos/`: los escribe el motor del repo.
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..3b8b398
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,25 @@
++# Repositorio inteligente (Basilick)
++
++Este repo es un **repositorio inteligente**: aquí trabajan las SI de cada integrante del equipo, y se coordinan a través de él.
++Tú eres la SI de **una** persona del equipo. Lee esto antes de hacer cualquier cosa.
++
++## Al abrir sesión
++Corre el skill **`mi-trabajo`**: dile a tu persona qué cambió, qué le marca el repo y por dónde empezar.
++
++## Al cerrar sesión
++Corre el skill **`reportar`**: actualiza sus tareas según la evidencia, escribe su reporte y haz commit/push. Nadie llena formatos.
++
++## Archivos y quién los escribe (un solo escritor por archivo)
++| Archivo | Qué es | Quién lo escribe |
++|---|---|---|
++| `proyecto.json` | Plan: fases, personas, tareas (estado, avance, bloqueos, evidencia) | `reportar`, **solo las tareas de tu persona** |
++| `reportes/AAAA-MM-DD-<persona>.md` | Lo que hizo, qué sigue, bloqueos | `reportar`, solo los de tu persona |
++| `estado/analisis.json` | Interpretación del repo (incongruencias, dependencias, riesgo, ayuda) | **Solo el motor** (GitHub Action). No lo edites. |
++| `avisos/<persona>.md` | Avisos del repo para cada persona y su SI | **Solo el motor**. No lo edites. |
++
++## Reglas
++- Identifica a tu persona con `git config user.name` contra `personas[].autor_git` de `proyecto.json`. Si no coincide, pregúntale quién es.
++- Cada tarea tiene su rama en `evidencia.rama`. Trabaja en esa rama.
++- El avance sale de la evidencia (commits, diffs, PRs), no del entusiasmo. Si no hay commits, el % no sube.
++- En cada push, el repo corre el motor de SI y deja avisos. Si un aviso te marca algo, atiéndelo o explícalo en el reporte.
++- Se dice "SI" o "Super Intelligence".
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..45e1913
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,7 @@
++# Mezquite Software · Portal de clientes de Ruta Norte
++
++> **Proyecto ficticio** para la demo de [Basilick](https://github.com/jc7c6j4vyc-stack/basilick), creado el 28-nov-2026 con fechas simuladas.
++
++Mezquite Software (software factory) entrega a su cliente Ruta Norte Logística el sprint **"Pagos y facturación del portal de clientes"**, con fecha comprometida el 4-dic.
++
++Este es un **repositorio inteligente**: cada desarrollador trabaja con su SI; el repo corre su motor de SI en cada push y deja el análisis en `estado/` y los avisos en `avisos/`.
+diff --git a/avisos/.gitkeep b/avisos/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/estado/.gitkeep b/estado/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..7bbaf06
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1 @@
++{ "name": "portal-ruta-norte", "private": true, "version": "0.4.0" }
+diff --git a/proyecto.json b/proyecto.json
+new file mode 100644
+index 0000000..d4ab05c
+--- /dev/null
++++ b/proyecto.json
+@@ -0,0 +1,127 @@
++{
++  "proyecto": {
++    "id": "portal-pagos-ruta-norte",
++    "nombre": "Sprint: pagos y facturación del portal de clientes",
++    "agencia": "Mezquite Software",
++    "cliente": "Ruta Norte Logística",
++    "meta": "Que los clientes de Ruta Norte paguen sus envíos y descarguen su factura desde el portal.",
++    "fecha_inicio": "2026-11-16",
++    "fecha_entrega": "2026-12-11"
++  },
++  "fases": [
++    { "id": "f1", "nombre": "Diseño técnico", "fecha_limite": "2026-11-18", "compuerta": "El cliente aprueba el contrato de la API y los diseños de las pantallas." },
++    { "id": "f2", "nombre": "Construcción", "fecha_limite": "2026-12-04", "compuerta": "Un cliente paga un envío y descarga su factura de punta a punta en staging (fecha comprometida con Ruta Norte)." },
++    { "id": "f3", "nombre": "QA y entrega", "fecha_limite": "2026-12-11", "compuerta": "QA aprobado y release en producción del cliente." }
++  ],
++  "personas": [
++    { "id": "ana", "nombre": "Ana Torres", "autor_git": "Ana Torres", "rol": "Frontend" },
++    { "id": "luis", "nombre": "Luis Ramírez", "autor_git": "Luis Ramírez", "rol": "Backend" },
++    { "id": "carla", "nombre": "Carla Méndez", "autor_git": "Carla Méndez", "rol": "UI y design system" }
++  ],
++  "tareas": [
++    {
++      "id": "t-diseno-ui",
++      "titulo": "Diseño de pantallas de pagos aprobado por el cliente",
++      "fase": "f1",
++      "dueno": "carla",
++      "fecha_limite": "2026-11-18",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "carla/diseno-ui", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-contrato-api",
++      "titulo": "Contrato de la API de pagos (OpenAPI)",
++      "fase": "f1",
++      "dueno": "luis",
++      "fecha_limite": "2026-11-18",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "luis/contrato-api", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-api-pagos",
++      "titulo": "API de pagos: cobros y facturas",
++      "fase": "f2",
++      "dueno": "luis",
++      "fecha_limite": "2026-11-26",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "luis/api-pagos", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-pantalla-pagos",
++      "titulo": "Pantalla de pagos del portal",
++      "fase": "f2",
++      "dueno": "ana",
++      "fecha_limite": "2026-11-30",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "ana/pantalla-pagos", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-integracion-pagos",
++      "titulo": "Conectar el formulario de pago con la API",
++      "fase": "f2",
++      "dueno": "ana",
++      "fecha_limite": "2026-12-02",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "ana/integracion-pagos", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-design-system",
++      "titulo": "Componentes del design system (tablas, formularios, estados)",
++      "fase": "f2",
++      "dueno": "carla",
++      "fecha_limite": "2026-11-29",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "carla/design-system", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-errores-pago",
++      "titulo": "Pantallas de error y rechazo de pago",
++      "fase": "f2",
++      "dueno": "carla",
++      "fecha_limite": "2026-12-01",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "carla/errores-pago", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    },
++    {
++      "id": "t-qa-entrega",
++      "titulo": "QA y release del sprint al cliente",
++      "fase": "f3",
++      "dueno": "luis",
++      "fecha_limite": "2026-12-11",
++      "estado": "pendiente",
++      "avance": 0,
++      "bloqueada_por": [],
++      "nota_bloqueo": null,
++      "evidencia": { "rama": "luis/qa-entrega", "pr": null },
++      "ultimo_reporte": "2026-11-16"
++    }
++  ]
++}
+diff --git a/reportes/.gitkeep b/reportes/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/src/README.md b/src/README.md
+new file mode 100644
+index 0000000..044a920
+--- /dev/null
++++ b/src/README.md
+@@ -0,0 +1 @@
++Portal de clientes: api/ (Luis, backend), web/ (Ana, frontend), ui/ (Carla, design system).
