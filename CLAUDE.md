@@ -61,7 +61,7 @@ Las gráficas de avance las tiene cualquier Jira. **Nuestro valor es que el repo
 ### Profundidad técnica (lo que debe verse)
 1. **Motor agéntico:** un agente con herramientas (`ver_commits`, `leer_diff`, `ver_pr`, `leer_reporte`) que decide qué evidencia revisar y la cita.
 2. **Verificación semántica de la evidencia:** lee los diffs para juzgar si corresponden a la tarea reportada; no solo cuenta commits.
-3. **Señales en código:** grafo de dependencias, tareas que bloquean a más gente (ruta crítica mínima) y proyección de fecha por fase según el ritmo real.
+3. **Señales en código:** grafo de dependencias, tareas que bloquean a más gente (ruta crítica mínima) y **probabilidad de que cada fase llegue a su fecha (Monte Carlo sobre el ritmo real, semilla fija)**. El motor usa ese número al interpretar ("la fase 2 tiene 16% de llegar a tiempo"); no es una tarjeta ni una gráfica aparte.
 4. **Coordinación entre varias SI por git:** el motor corre en el repo (GitHub Action) y escribe avisos que la SI de cada persona lee al abrir sesión.
 
 ### Prioridades (en este orden; no se avanza a la siguiente sin cerrar la anterior)
@@ -173,7 +173,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 
 ### Notas para implementar
 - **Motor (`motor/`):**
-  - `senales.ts`: cálculos sin SI.
+  - `senales.ts`: cálculos sin SI, incluida la probabilidad por fase con Monte Carlo (`motor/prediccion.ts`, tomado del borrador de Omar).
   - `herramientas.ts`: las 4 herramientas, sobre Octokit.
   - `agente.ts`: bucle de herramientas con `claude-opus-5-5` y salida final JSON con el esquema del §7.
   - `cli.ts`: entrada para la Action; corre el motor y escribe `estado/` y `avisos/`.
@@ -211,7 +211,7 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 | **Bloqueo entre personas** | **Luis** (backend) | Su API de pedidos bloquea a Ana (pago en la UI) y a Carla (fotos del catálogo). |
 | **Tarea vencida** | **Luis** | La API de pedidos venció el 26-nov y sigue `en_progreso`. |
 | **Alguien que va bien** | **Carla** (diseño/catálogo) | Commits diarios en `carla/catalogo`, PR abierto, avance congruente. |
-| **Riesgo de fase** | Fase 2 | Con el ritmo actual, la proyección pasa la `fecha_limite`. |
+| **Riesgo de fase** | Fase 2 | Con el ritmo actual, la probabilidad de llegar a la `fecha_limite` es baja. **El historial debe traer al menos 10 días con tareas cerradas o PRs mergeados**, para que el Monte Carlo tenga datos. |
 | **Ciclo del video** | Luis → Ana | Luis termina la API y reporta; el motor deja un aviso a Ana: "ya puedes conectar el pago". |
 
 ### Esquema de `proyecto.json`
@@ -341,7 +341,7 @@ tareas: [t-checkout, t-pago-ui]
     { "bloquea": "luis", "a": ["ana", "carla"], "tareas": ["t-pago-ui", "t-fotos"], "impacto": "…" }
   ],
   "riesgo_fases": [
-    { "fase": "f2", "fecha_limite": "2026-12-04", "proyeccion": "2026-12-09", "por_que": "…" }
+    { "fase": "f2", "fecha_limite": "2026-12-04", "probabilidad_a_tiempo": 0.16, "p50": "2026-12-08", "p85": "2026-12-12", "por_que": "…" }
   ],
   "necesitan_ayuda": [
     { "persona": "luis", "por_que": "…", "sugerencia": "…" }
@@ -406,6 +406,7 @@ prioridad: alta
 ├─ lib/fuentes/                  ← github.ts y respaldo.ts
 ├─ plantilla/                    ← lo que se copia a un repo para volverlo inteligente
 │  ├─ CLAUDE.md                  ← protocolo para la SI de cada desarrollador
+│  ├─ AGENTS.md                  ← puntero a CLAUDE.md para cualquier otro agente
 │  ├─ proyecto.json
 │  ├─ reportes/ · estado/ · avisos/
 │  ├─ .claude/skills/{reportar,mi-trabajo}/SKILL.md
@@ -547,3 +548,10 @@ Solo `sinaloa10` agrega entradas (o una SI por instrucción explícita suya). Fo
 - 15:40 — **El producto pasa a ser un repositorio inteligente donde las SI de los desarrolladores trabajan y se coordinan; el dashboard es solo la ventana de gerencia.** — Que no se entienda como "un agente que lee un repo"; el valor diferencial es la coordinación entre SI a través del repo.
 - 15:40 — **El motor corre en el repo (GitHub Action en cada push) y escribe `estado/analisis.json` y `avisos/<persona>.md`; el dashboard tiene "Analizar ahora" con el mismo motor como respaldo.** — Coherente con el repo inteligente y con el principio 1; el respaldo protege el video si la Action tarda.
 - 15:40 — **El motor es un agente con herramientas que verifica diffs, más señales en código (dependencias, ruta crítica, proyección).** — Los jueces valoran la complejidad técnica; la ponemos en el corazón del producto, no en funciones extra.
+- 15:45 — **Respuesta a la propuesta de Omar (PR #2, `docs/propuesta-producto.md`):**
+  - ✅ **Probabilidad de entrega a tiempo (Monte Carlo)** entra como **señal del motor** (`motor/prediccion.ts`). No es una tarjeta ni una gráfica aparte; el motor la usa para interpretar el riesgo por fase. Omar sube su `prediccion.ts` a `motor/`. B fabrica al menos 10 días de cierres en el demo.
+  - ✅ **`AGENTS.md`** en `plantilla/`, apuntando a `CLAUDE.md`.
+  - ⚠️ "Predice / previene" puede usarse como frase de apoyo; **la frase del pitch y el mensaje central (repo inteligente, coordinación entre SI) no cambian.**
+  - ❌ Hoy no: burn-up, `basilick init`, GitHub App, self-hosted (Forgejo, Ollama, Postgres), multiproyecto. Quedan como visión para después del hackathon; como mucho, un párrafo en el README.
+  - 🟡 Competencia y precios: opcional, un párrafo en el README si sobra tiempo.
+  - La propuesta se mueve a `propuestas/omar-producto.md`.
