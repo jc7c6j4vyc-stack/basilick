@@ -314,10 +314,10 @@ cp reportes/*.md "$R/reportes/"
     primera=0
     if git rev-parse -q --verify "refs/heads/$rama" >/dev/null; then
       echo "    { \"rama\": \"$rama\", \"existe\": true, \"commits\": ["
-      git --no-pager log "$rama" --format='      { "sha": "%h", "autor": "%an", "fecha": "%aI", "mensaje": "%s" },' --abbrev=7 | sed '$ s/,$//'
+      git --no-pager log "$rama" --date=iso-strict --format='      { "sha": "%h", "autor": "%an", "fecha": "%ad", "mensaje": "%s" },' --abbrev=7 | sed '$ s/,$//'
       echo '    ] }'
       for sha in $(git --no-pager log "$rama" --format='%h' --abbrev=7); do
-        git --no-pager show "$sha" --format='commit %h%nAutor: %an%nFecha: %aI%n%n    %s%n' --stat --patch > "$R/diffs/$sha.patch"
+        git --no-pager show "$sha" --date=iso-strict --format='commit %h%nAutor: %an%nFecha: %ad%n%n    %s%n' --stat --patch > "$R/diffs/$sha.patch"
       done
     else
       echo "    { \"rama\": \"$rama\", \"existe\": false, \"commits\": [] }"
