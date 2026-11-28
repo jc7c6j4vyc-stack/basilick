@@ -7,7 +7,7 @@ export default function EvidenciaRevisada({
 }) {
   if (!items || items.length === 0) return null;
   return (
-    <section className="rounded-xl border border-bk-border bg-bk-surface p-4 shadow-sm">
+    <section className="glass rounded-2xl p-5">
       <h3 className="mb-3 text-sm font-medium text-zinc-300">
         Evidencia revisada{rondas ? ` (${rondas} rondas)` : ""}
       </h3>

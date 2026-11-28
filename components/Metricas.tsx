@@ -12,11 +12,11 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
   const n = (id: string) => nombres[id] ?? id;
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Métricas</h2>
+      <h2 className="font-display text-lg font-semibold tracking-tight">Métricas</h2>
 
       <div className="grid gap-3 md:grid-cols-3">
         {senales.fases.map((f) => (
-          <div key={f.fase} className="rounded-xl border border-bk-border bg-bk-surface p-3">
+          <div key={f.fase} className="glass rounded-2xl p-3">
             <p className="text-sm font-semibold">
               {f.nombre} <span className="text-bk-muted">({f.fase})</span>
             </p>
@@ -33,9 +33,9 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-bk-border bg-bk-surface">
+      <div className="overflow-x-auto glass rounded-2xl">
         <table className="w-full text-left text-sm">
-          <thead className="bg-bk-surface-2 text-xs text-bk-muted">
+          <thead className="bg-white/5 text-xs text-bk-muted">
             <tr>
               <th className="p-2">Tarea</th>
               <th className="p-2">Dueño</th>

@@ -9,8 +9,8 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
   const fases = s.fases.filter((f) => f.probabilidad_a_tiempo != null);
   const bien = s.personas.filter((p) => p.va_bien);
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Tarjeta titulo="Reporte vs evidencia (señal)" tono="rojo">
+    <div className="grid gap-4 md:grid-cols-12">
+      <Tarjeta titulo="Reporte vs evidencia (señal)" tono="rojo" className="md:col-span-7">
         {incong.length === 0 && <p className="text-bk-muted">Sin incongruencias detectadas.</p>}
         {incong.map((t) => (
           <p key={t.tarea}>
@@ -18,7 +18,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
           </p>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Bloqueos (señal)" tono="ambar">
+      <Tarjeta titulo="Bloqueos (señal)" tono="ambar" className="md:col-span-5">
         {s.bloqueos.length === 0 && <p className="text-bk-muted">Nadie bloquea a nadie.</p>}
         {s.bloqueos.map((b) => (
           <p key={b.bloquea}>
@@ -27,7 +27,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
           </p>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Tareas vencidas (señal)" tono="ambar">
+      <Tarjeta titulo="Tareas vencidas (señal)" tono="ambar" className="md:col-span-5">
         {vencidas.length === 0 && <p className="text-bk-muted">Sin tareas vencidas.</p>}
         {vencidas.map((t) => (
           <p key={t.tarea}>
@@ -35,7 +35,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
           </p>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Probabilidad de llegar a tiempo por fase (señal)" tono="ambar">
+      <Tarjeta titulo="Probabilidad de llegar a tiempo por fase (señal)" tono="ambar" className="md:col-span-7">
         {fases.length === 0 && <p className="text-bk-muted">Sin historial suficiente para proyectar.</p>}
         {fases.map((f) => (
           <div key={f.fase}>
@@ -52,7 +52,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Va bien (señal)" tono="verde">
+      <Tarjeta titulo="Va bien (señal)" tono="verde" className="md:col-span-12">
         {bien.length === 0 && <p className="text-bk-muted">Nadie con señales limpias todavía.</p>}
         {bien.map((p) => (
           <p key={p.persona}>

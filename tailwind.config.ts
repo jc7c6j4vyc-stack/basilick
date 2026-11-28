@@ -16,8 +16,9 @@ const config: Config = {
       },
       animation: { "shiny-text": "shiny-text 8s infinite" },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jb)", "ui-monospace", "monospace"],
       },
       colors: {
         // Paleta Basilick

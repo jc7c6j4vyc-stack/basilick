@@ -7,8 +7,8 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
   const n = (id: string) => nombres[id] ?? id;
   const avisos = [...a.avisos].sort((x, y) => x.orden - y.orden);
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Tarjeta titulo="Reporte vs evidencia" tono="rojo">
+    <div className="grid gap-4 md:grid-cols-12">
+      <Tarjeta titulo="Reporte vs evidencia" tono="rojo" className="md:col-span-7">
         {a.incongruencias.length === 0 && <Vacio />}
         {a.incongruencias.map((i, k) => (
           <div key={k}>
@@ -20,7 +20,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Quién bloquea a quién" tono="ambar">
+      <Tarjeta titulo="Quién bloquea a quién" tono="ambar" className="md:col-span-5">
         {a.dependencias.length === 0 && <Vacio />}
         {a.dependencias.map((d, k) => (
           <div key={k}>
@@ -32,7 +32,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Riesgo por fase" tono="ambar">
+      <Tarjeta titulo="Riesgo por fase" tono="ambar" className="md:col-span-7">
         {a.riesgo_fases.length === 0 && <Vacio />}
         {a.riesgo_fases.map((r, k) => (
           <div key={k}>
@@ -51,7 +51,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Necesitan ayuda" tono="azul">
+      <Tarjeta titulo="Necesitan ayuda" tono="azul" className="md:col-span-5">
         {a.necesitan_ayuda.length === 0 && <Vacio />}
         {a.necesitan_ayuda.map((h, k) => (
           <div key={k}>
@@ -61,7 +61,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="A quién avisar (en orden)" tono="azul">
+      <Tarjeta titulo="A quién avisar (en orden)" tono="azul" className="md:col-span-7">
         {avisos.length === 0 && <Vacio />}
         <ol className="space-y-2">
           {avisos.map((v, k) => (
@@ -73,7 +73,7 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           ))}
         </ol>
       </Tarjeta>
-      <Tarjeta titulo="Va bien" tono="verde">
+      <Tarjeta titulo="Va bien" tono="verde" className="md:col-span-5">
         {a.va_bien.length === 0 && <Vacio />}
         {a.va_bien.map((b, k) => (
           <p key={k}>

@@ -12,6 +12,9 @@ import { BorderBeam } from "./ui/border-beam";
 import { AnimatedShinyText } from "./ui/animated-shiny-text";
 import { NumberTicker } from "./ui/number-ticker";
 import { Badge } from "./ui/badge";
+import { motion, useReducedMotion } from "motion/react";
+import OrbeCliente from "./OrbeCliente";
+import Aparece from "./Aparece";
 import { cn } from "@/lib/utils";
 
 const ESTADO: Record<AnalisisSI["estado_general"], { texto: string; clase: string; icono: LucideIcon }> = {
@@ -31,18 +34,38 @@ function haceCuanto(iso: string, ahora: number): string {
   return `hace ${Math.round(h / 24)} d`;
 }
 
-function Kpi({ etiqueta, valor, icono: Icono }: { etiqueta: string; valor: number; icono: LucideIcon }) {
-  const color = valor === 0 ? "text-bk-ok" : "text-bk-warn";
+const COLOR_ORBE: Record<AnalisisSI["estado_general"], string> = {
+  en_tiempo: "#10B981",
+  en_riesgo: "#F59E0B",
+  atrasado: "#F43F5E",
+};
+
+function Kpi({ etiqueta, valor, icono: Icono, i }: { etiqueta: string; valor: number; icono: LucideIcon; i: number }) {
+  const reducir = useReducedMotion();
+  const ok = valor === 0;
   return (
-    <div className="rounded-xl border border-bk-border bg-bk-surface p-5">
-      <p className="flex items-center gap-2 text-xs font-medium text-bk-muted">
-        <Icono className="h-4 w-4" aria-hidden />
+    <motion.div
+      initial={reducir ? false : { opacity: 0, y: 20, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={reducir ? undefined : { y: -4, scale: 1.02 }}
+      transition={{ duration: 0.55, delay: 0.25 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      className="glass group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5"
+    >
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 rounded-full blur-2xl transition-opacity group-hover:opacity-100",
+          ok ? "bg-emerald-400/25 opacity-60" : "bg-amber-400/30 opacity-70",
+        )}
+      />
+      <p className="relative flex items-center gap-2 text-xs font-medium text-bk-muted">
+        <Icono className={cn("h-4 w-4", ok ? "text-bk-ok" : "text-bk-warn")} aria-hidden />
         {etiqueta}
       </p>
-      <p className={cn("mt-2 text-4xl font-semibold tabular-nums", color)}>
+      <p className={cn("relative mt-4 font-mono text-5xl font-semibold tabular-nums tracking-tight", ok ? "text-bk-ok" : "text-bk-warn")}>
         <NumberTicker value={valor} />
       </p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -114,92 +137,104 @@ export default function PanelSI({
   const est = analisis ? ESTADO[analisis.estado_general] : null;
   const EstIcono = est?.icono;
 
+  const colorOrbe = analisis ? COLOR_ORBE[analisis.estado_general] ?? "#10B981" : "#10B981";
+
   return (
-    <div className="flex flex-col gap-8">
-      <section className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent p-6 md:p-8">
-        {cargando && <BorderBeam size={160} duration={5} colorFrom="#10B981" colorTo="#38BDF8" borderWidth={2} />}
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="space-y-1">
-            <p className="flex items-center gap-2 text-sm font-medium text-bk-brand">
-              <Sparkles className="h-4 w-4" aria-hidden />
-              Lo que dice la Super Intelligence
-            </p>
-            <p className="text-sm text-bk-muted">
-              La SI lee el repo del proyecto (plan, reportes, commits, ramas y PRs) y lo interpreta.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={pedirAnalisis}
-              disabled={ocupado}
-              title="Corre el motor de SI desde aquí. Gasta saldo de la API; normalmente no hace falta: el repo se analiza solo en cada push."
-              className="rounded-lg border border-bk-border px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-bk-surface-2 disabled:opacity-50"
-            >
-              {cargando ? "Analizando…" : "Analizar ahora (usa saldo)"}
-            </button>
-            <button
-              onClick={actualizar}
-              disabled={ocupado}
-              className="inline-flex items-center gap-2 rounded-lg bg-bk-brand px-4 py-2 text-sm font-semibold text-bk-bg hover:bg-emerald-400 disabled:opacity-50"
-            >
-              <RefreshCw className={cn("h-4 w-4", refrescando && "animate-spin")} aria-hidden />
-              {refrescando ? "Actualizando…" : "Actualizar"}
-            </button>
-          </div>
+    <div className="flex flex-col gap-6 md:gap-8">
+      <div className="grid gap-4 md:grid-cols-12 md:gap-6">
+        <Aparece className="md:col-span-8" y={28}>
+          <section className="glass glass-hero relative h-full min-h-[360px] overflow-hidden rounded-3xl p-6 md:p-10">
+            {cargando && <BorderBeam size={220} duration={4} colorFrom="#10B981" colorTo="#38BDF8" borderWidth={2} />}
+
+            {/* orbe 3D de la SI (solo cliente), detrás del texto a la derecha */}
+            <div aria-hidden className="pointer-events-none absolute -right-24 top-1/2 h-[300px] w-[300px] -translate-y-1/2 opacity-60 md:-right-8 md:h-[380px] md:w-[380px] md:opacity-95">
+              <div className="absolute inset-0 rounded-full bg-emerald-400/10 blur-3xl" />
+              <OrbeCliente color={colorOrbe} />
+            </div>
+
+            <div className="relative z-10 flex h-full flex-col gap-5 md:max-w-[56%]">
+              <div className="space-y-2">
+                <p className="flex items-center gap-2 font-display text-sm font-medium tracking-wide text-bk-brand">
+                  <Sparkles className="h-4 w-4" aria-hidden />
+                  Lo que dice la Super Intelligence
+                </p>
+                <p className="text-sm text-bk-muted">
+                  La SI lee el repo del proyecto (plan, reportes, commits, ramas y PRs) y lo interpreta.
+                </p>
+              </div>
+
+              {cargando && (
+                <div role="status" className="space-y-4">
+                  <AnimatedShinyText className="font-display text-xl font-medium" shimmerWidth={180}>
+                    La SI está revisando commits y diffs…
+                  </AnimatedShinyText>
+                  <div className="grid gap-3 sm:grid-cols-3" aria-hidden>
+                    {[0, 1, 2].map((i) => (
+                      <div key={i} className="h-16 animate-pulse rounded-xl bg-white/5" />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {error && (
+                <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</div>
+              )}
+
+              {analisis ? (
+                <div className="space-y-4">
+                  {est && EstIcono && (
+                    <Badge className={cn("gap-2 rounded-full px-4 py-1.5 font-display text-base font-semibold shadow-none backdrop-blur hover:opacity-100", est.clase)}>
+                      <EstIcono className="h-5 w-5" aria-hidden />
+                      {est.texto}
+                    </Badge>
+                  )}
+                  <p className="font-display text-2xl leading-snug tracking-tight text-zinc-50 md:text-[1.7rem]">{analisis.resumen}</p>
+                  {generado && (
+                    <p className="text-xs text-bk-muted">
+                      Análisis del repo generado {ahora !== null ? haceCuanto(generado, ahora) : ""}
+                      <span className="ml-1 font-mono">
+                        · {new Date(generado).toLocaleString("es-MX", { timeZone: "America/Chihuahua" })}
+                      </span>
+                    </p>
+                  )}
+                </div>
+              ) : (
+                !cargando && (
+                  <p className="my-auto font-display text-2xl leading-snug tracking-tight text-zinc-100 md:text-3xl">
+                    El repo todavía no tiene análisis; se genera solo con el siguiente push a{" "}
+                    <code className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[0.8em] text-emerald-300">main</code>
+                  </p>
+                )
+              )}
+
+              <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                <button
+                  onClick={actualizar}
+                  disabled={ocupado}
+                  className="inline-flex items-center gap-2 rounded-xl bg-bk-brand px-5 py-2.5 text-sm font-semibold text-bk-bg shadow-[0_0_30px_-4px_rgba(16,185,129,0.7)] transition hover:-translate-y-0.5 hover:bg-emerald-400 disabled:opacity-50"
+                >
+                  <RefreshCw className={cn("h-4 w-4", refrescando && "animate-spin")} aria-hidden />
+                  {refrescando ? "Actualizando…" : "Actualizar"}
+                </button>
+                <button
+                  onClick={pedirAnalisis}
+                  disabled={ocupado}
+                  title="Corre el motor de SI desde aquí. Gasta saldo de la API; normalmente no hace falta: el repo se analiza solo en cada push."
+                  className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-300 backdrop-blur transition hover:bg-white/10 disabled:opacity-50"
+                >
+                  {cargando ? "Analizando…" : "Analizar ahora (usa saldo)"}
+                </button>
+              </div>
+            </div>
+          </section>
+        </Aparece>
+
+        <div className="grid grid-cols-2 gap-4 md:col-span-4 md:gap-6">
+          <Kpi i={0} etiqueta="Fases en riesgo" valor={kpis.fasesEnRiesgo} icono={AlertTriangle} />
+          <Kpi i={1} etiqueta="Tareas vencidas" valor={kpis.tareasVencidas} icono={AlertOctagon} />
+          <Kpi i={2} etiqueta="Personas bloqueadas" valor={kpis.personasBloqueadas} icono={UserX} />
+          <Kpi i={3} etiqueta="Incongruencias" valor={kpis.incongruencias} icono={GitCompareArrows} />
         </div>
-
-        {cargando && (
-          <div role="status" className="mt-6 space-y-4">
-            <AnimatedShinyText className="text-base font-medium" shimmerWidth={160}>
-              La SI está revisando commits y diffs…
-            </AnimatedShinyText>
-            <div className="grid gap-3 md:grid-cols-3" aria-hidden>
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-20 animate-pulse rounded-xl bg-bk-surface-2" />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {error && (
-          <div className="mt-6 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</div>
-        )}
-
-        {analisis ? (
-          <div className="mt-6 space-y-3">
-            {est && EstIcono && (
-              <Badge className={cn("gap-2 rounded-full px-4 py-1.5 text-base font-semibold shadow-none hover:opacity-100", est.clase)}>
-                <EstIcono className="h-5 w-5" aria-hidden />
-                {est.texto}
-              </Badge>
-            )}
-            <p className="text-xl leading-relaxed text-zinc-100">{analisis.resumen}</p>
-            {generado && (
-              <p className="text-xs text-bk-muted">
-                Análisis del repo generado {ahora !== null ? haceCuanto(generado, ahora) : ""}
-                <span className="ml-1 font-mono">
-                  · {new Date(generado).toLocaleString("es-MX", { timeZone: "America/Chihuahua" })}
-                </span>
-              </p>
-            )}
-          </div>
-        ) : (
-          !cargando && (
-            <div className="mt-8 rounded-xl border border-dashed border-bk-border bg-bk-surface/40 px-6 py-10 text-center">
-              <p className="text-sm leading-relaxed text-zinc-300">
-                El repo todavía no tiene análisis; se genera solo con el siguiente push a{" "}
-                <code className="font-mono text-zinc-100">main</code>
-              </p>
-            </div>
-          )
-        )}
-      </section>
-
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Kpi etiqueta="Fases en riesgo" valor={kpis.fasesEnRiesgo} icono={AlertTriangle} />
-        <Kpi etiqueta="Tareas vencidas" valor={kpis.tareasVencidas} icono={AlertOctagon} />
-        <Kpi etiqueta="Personas bloqueadas" valor={kpis.personasBloqueadas} icono={UserX} />
-        <Kpi etiqueta="Incongruencias" valor={kpis.incongruencias} icono={GitCompareArrows} />
       </div>
 
       {analisis && (
@@ -210,7 +245,7 @@ export default function PanelSI({
       )}
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-bk-muted">Señales calculadas sin SI (siempre visibles)</h3>
+        <h3 className="mb-3 font-display text-sm font-medium tracking-wide text-bk-muted">Señales calculadas sin SI (siempre visibles)</h3>
         <SenalesResumen s={senales} nombres={nombres} />
       </div>
     </div>
