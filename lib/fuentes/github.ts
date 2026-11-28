@@ -68,5 +68,13 @@ export async function leerGithub(): Promise<DatosProyecto> {
   }));
 
   const actividad: Actividad = { generado: new Date().toISOString(), ramas, prs };
-  return { fuente: "github", proyecto, reportes, actividad };
+
+  // Último análisis que dejó el motor en el repo (no gasta saldo: solo se lee).
+  let analisis: DatosProyecto["analisis"] = null;
+  try {
+    analisis = JSON.parse(await leerArchivo("estado/analisis.json"));
+  } catch {
+    analisis = null;
+  }
+  return { fuente: "github", proyecto, reportes, actividad, analisis };
 }

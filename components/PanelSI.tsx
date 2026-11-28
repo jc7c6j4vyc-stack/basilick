@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { AnalisisSI } from "@/lib/tipos";
+import type { AnalisisGuardado, AnalisisSI } from "@/lib/tipos";
 import type { Senales } from "@/lib/senales";
 import TarjetasSI from "./TarjetasSI";
 import SenalesResumen from "./SenalesResumen";
@@ -14,12 +14,29 @@ const ESTADO = {
   atrasado: { texto: "Atrasado", clase: "bg-red-100 text-red-800" },
 } as const;
 
-export default function PanelSI({ senales, nombres }: { senales: Senales; nombres: Record<string, string> }) {
+export default function PanelSI({
+  senales,
+  nombres,
+  inicial,
+}: {
+  senales: Senales;
+  nombres: Record<string, string>;
+  inicial: AnalisisGuardado | null;
+}) {
   const router = useRouter();
-  const [analisis, setAnalisis] = useState<AnalisisSI | null>(null);
+  // El análisis viene del repo (estado/analisis.json, escrito por el motor en cada push a main). Leerlo no gasta saldo.
+  const [analisis, setAnalisis] = useState<AnalisisSI | null>(inicial);
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
-  const [generado, setGenerado] = useState<string | null>(null);
+  const [generado, setGenerado] = useState<string | null>(inicial?.generado ?? null);
+
+  // Al pulsar "Actualizar" la página vuelve a leer el repo; si el motor dejó un análisis nuevo, se muestra.
+  useEffect(() => {
+    if (inicial) {
+      setAnalisis(inicial);
+      setGenerado(inicial.generado ?? null);
+    }
+  }, [inicial?.generado]); // eslint-disable-line react-hooks/exhaustive-deps
   const [refrescando, startTransition] = useTransition();
 
   async function pedirAnalisis() {
@@ -42,9 +59,8 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
   }
 
   function actualizar() {
-    // Vuelve a leer GitHub (página dinámica, sin caché) y, si ya había análisis, lo repite.
+    // Solo vuelve a leer el repo (sin caché). No llama a la SI: el análisis lo escribe el motor del repo.
     startTransition(() => router.refresh());
-    if (analisis || error) void pedirAnalisis();
   }
 
   const ocupado = cargando || refrescando;
@@ -62,14 +78,15 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
           <button
             onClick={pedirAnalisis}
             disabled={ocupado}
-            className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            title="Corre el motor de SI desde aquí. Gasta saldo de la API; normalmente no hace falta: el repo se analiza solo en cada push."
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50"
           >
-            {cargando ? "Analizando…" : "Analizar ahora"}
+            {cargando ? "Analizando…" : "Analizar ahora (usa saldo)"}
           </button>
           <button
             onClick={actualizar}
             disabled={ocupado}
-            className="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-100 disabled:opacity-50"
+            className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
           >
             {refrescando ? "Actualizando…" : "Actualizar"}
           </button>
@@ -93,7 +110,7 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
             <p className="mt-3 text-lg">{analisis.resumen}</p>
             {generado && (
               <p className="mt-1 text-xs text-slate-400">
-                Análisis generado {new Date(generado).toLocaleString("es-MX", { timeZone: "America/Chihuahua" })}
+                Análisis del repo generado {new Date(generado).toLocaleString("es-MX", { timeZone: "America/Chihuahua" })}
               </p>
             )}
           </div>
@@ -103,7 +120,7 @@ export default function PanelSI({ senales, nombres }: { senales: Senales; nombre
       ) : (
         !cargando && (
           <div className="rounded-lg border border-dashed border-slate-300 p-4 text-slate-600">
-            Sin análisis aún. Pulsa <b>Analizar ahora</b> para que la SI interprete el estado del proyecto.
+            El repo todavía no tiene análisis. Se genera solo con el siguiente push a <code>main</code> (GitHub Action del repo inteligente).
           </div>
         )
       )}

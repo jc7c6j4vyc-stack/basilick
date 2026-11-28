@@ -90,12 +90,16 @@ export interface Actividad {
   prs: PrInfo[];
 }
 
+// estado/analisis.json: lo escribe el motor (GitHub Action) en el repo; la ventana solo lo lee.
+export type AnalisisGuardado = AnalisisSI & { generado?: string; commit_analizado?: string; modelo?: string };
+
 export interface DatosProyecto {
   fuente: "github" | "respaldo";
   aviso_fuente?: string; // p. ej. "GitHub falló; usando respaldo"
   proyecto: ProyectoJson;
   reportes: Reporte[];
   actividad: Actividad;
+  analisis?: AnalisisGuardado | null; // último análisis del motor guardado en el repo
 }
 
 // Salida de la SI (JSON que pinta la UI)

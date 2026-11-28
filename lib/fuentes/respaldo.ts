@@ -17,5 +17,11 @@ export async function leerRespaldo(): Promise<DatosProyecto> {
   const reportes = await Promise.all(
     archivos.sort().map(async (f) => parseReporte(f, await fs.readFile(path.join(DIR, "reportes", f), "utf8")))
   );
-  return { fuente: "respaldo", proyecto, reportes, actividad };
+  let analisis: DatosProyecto["analisis"] = null;
+  try {
+    analisis = JSON.parse(await fs.readFile(path.join(DIR, "estado", "analisis.json"), "utf8"));
+  } catch {
+    analisis = null;
+  }
+  return { fuente: "respaldo", proyecto, reportes, actividad, analisis };
 }

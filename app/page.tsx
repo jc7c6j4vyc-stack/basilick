@@ -31,7 +31,7 @@ export default async function Home() {
         <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{datos.aviso_fuente}</div>
       )}
 
-      <PanelSI senales={senales} nombres={nombres} />
+      <PanelSI senales={senales} nombres={nombres} inicial={datos.analisis ?? null} />
 
       <Metricas datos={datos} senales={senales} nombres={nombres} />
     </main>
