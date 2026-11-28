@@ -1,0 +1,19 @@
+commit 5c33faa
+Autor: Carla Méndez
+Fecha: 2026-11-28T10:15:00-06:00
+
+    buscador por categoría en el catálogo
+
+---
+ src/catalogo/productos.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/catalogo/productos.json b/src/catalogo/productos.json
+index 77a05c6..2f8d325 100644
+--- a/src/catalogo/productos.json
++++ b/src/catalogo/productos.json
+@@ -5,3 +5,4 @@
+ {"categoria": "Abarrotes"}
+ {"producto": "Frijol 1kg", "precio": 38}
+ {"precios": "revisados con Doña Lupe"}
++{"buscador": true}

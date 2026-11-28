@@ -1,0 +1,20 @@
+commit ea463d7
+Autor: Luis Ramírez
+Fecha: 2026-11-25T18:10:00-06:00
+
+    valida payload de pedido (sin terminar)
+
+---
+ src/api/pedidos.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/api/pedidos.js b/src/api/pedidos.js
+index 493891c..b42d194 100644
+--- a/src/api/pedidos.js
++++ b/src/api/pedidos.js
+@@ -1,3 +1,5 @@
+ // Modelo de pedido
+ function nuevoPedido(cliente, items) { return { cliente, items, total: 0, estado: 'nuevo' }; }
+ module.exports = { nuevoPedido };
++// TODO: validar payload y crear pedido en la base (falta POST /pedidos)
++function validar(payload) { if (!payload.items?.length) throw new Error('pedido vacío'); }

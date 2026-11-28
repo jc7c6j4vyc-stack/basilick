@@ -1,0 +1,20 @@
+commit c33e794
+Autor: Carla Méndez
+Fecha: 2026-11-16T16:20:00-06:00
+
+    boceto del flujo de pedido
+
+---
+ docs/flujo-pedido.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/docs/flujo-pedido.md b/docs/flujo-pedido.md
+new file mode 100644
+index 0000000..431cff3
+--- /dev/null
++++ b/docs/flujo-pedido.md
+@@ -0,0 +1,4 @@
++# Flujo de pedido
++1. El cliente elige productos del catálogo.
++2. Revisa su carrito y confirma.
++3. Paga en línea o al recoger.

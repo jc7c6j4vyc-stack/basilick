@@ -1,0 +1,19 @@
+commit ae0fac7
+Autor: Carla Méndez
+Fecha: 2026-11-27T13:40:00-06:00
+
+    precios revisados con Doña Lupe
+
+---
+ src/catalogo/productos.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/catalogo/productos.json b/src/catalogo/productos.json
+index 1861a19..77a05c6 100644
+--- a/src/catalogo/productos.json
++++ b/src/catalogo/productos.json
+@@ -4,3 +4,4 @@
+ {"producto": "Tortillas 1kg", "precio": 24}
+ {"categoria": "Abarrotes"}
+ {"producto": "Frijol 1kg", "precio": 38}
++{"precios": "revisados con Doña Lupe"}

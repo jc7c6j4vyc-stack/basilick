@@ -1,0 +1,18 @@
+commit 1230e73
+Autor: Ana Torres
+Fecha: 2026-11-24T17:45:00-06:00
+
+    ajusta estilos del header
+
+---
+ src/web/header.css | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/web/header.css b/src/web/header.css
+new file mode 100644
+index 0000000..993095e
+--- /dev/null
++++ b/src/web/header.css
+@@ -0,0 +1,2 @@
++header { background: #1f7a3a; color: white; padding: 12px; }
++header .logo { font-weight: 700; }

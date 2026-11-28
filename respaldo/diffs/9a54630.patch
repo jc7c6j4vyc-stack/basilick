@@ -1,0 +1,17 @@
+commit 9a54630
+Autor: Ana Torres
+Fecha: 2026-11-23T16:20:00-06:00
+
+    botón de pago sin conectar (espera la API de pedidos)
+
+---
+ src/web/pago.html | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/web/pago.html b/src/web/pago.html
+new file mode 100644
+index 0000000..f5dc707
+--- /dev/null
++++ b/src/web/pago.html
+@@ -0,0 +1 @@
++<button id="pagar" disabled>Pagar</button> <!-- espera POST /pedidos de la API -->

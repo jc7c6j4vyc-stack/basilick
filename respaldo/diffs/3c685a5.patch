@@ -1,0 +1,20 @@
+commit 3c685a5
+Autor: Carla Méndez
+Fecha: 2026-11-17T12:10:00-06:00
+
+    flujo de pedido aprobado por Doña Lupe
+
+---
+ docs/flujo-pedido.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/flujo-pedido.md b/docs/flujo-pedido.md
+index 431cff3..d319c84 100644
+--- a/docs/flujo-pedido.md
++++ b/docs/flujo-pedido.md
+@@ -2,3 +2,5 @@
+ 1. El cliente elige productos del catálogo.
+ 2. Revisa su carrito y confirma.
+ 3. Paga en línea o al recoger.
++
++Aprobado por Doña Lupe el 17-nov: agregar opción de recoger en tienda.

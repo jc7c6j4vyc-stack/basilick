@@ -1,46 +1,54 @@
 {
-  "generado": "2026-11-28T15:00:00-06:00",
+  "generado": "2026-11-28T11:05:00-06:00",
   "ramas": [
-    {
-      "rama": "luis/api-pedidos",
-      "existe": true,
-      "commits": [
-        { "sha": "a1f3c21", "autor": "Luis Ramírez", "fecha": "2026-11-25T18:10:00-06:00", "mensaje": "agrega modelo de pedido" },
-        { "sha": "9be0d44", "autor": "Luis Ramírez", "fecha": "2026-11-22T12:30:00-06:00", "mensaje": "estructura inicial de la API de pedidos" }
-      ]
-    },
-    {
-      "rama": "ana/checkout",
-      "existe": true,
-      "commits": [
-        { "sha": "4c7e912", "autor": "Ana Torres", "fecha": "2026-11-24T17:45:00-06:00", "mensaje": "agrega pantalla de carrito" },
-        { "sha": "1d2a8f0", "autor": "Ana Torres", "fecha": "2026-11-21T11:05:00-06:00", "mensaje": "maqueta del checkout" }
-      ]
-    },
-    {
-      "rama": "ana/pago-ui",
-      "existe": true,
-      "commits": [
-        { "sha": "7aa9b13", "autor": "Ana Torres", "fecha": "2026-11-23T16:20:00-06:00", "mensaje": "botón de pago sin conectar" }
-      ]
-    },
-    {
-      "rama": "carla/catalogo",
-      "existe": true,
-      "commits": [
-        { "sha": "e5f6a70", "autor": "Carla Méndez", "fecha": "2026-11-28T10:15:00-06:00", "mensaje": "agrega categorías al catálogo" },
-        { "sha": "c3d4e59", "autor": "Carla Méndez", "fecha": "2026-11-27T13:40:00-06:00", "mensaje": "agrega precios por producto" },
-        { "sha": "b2c3d48", "autor": "Carla Méndez", "fecha": "2026-11-26T12:00:00-06:00", "mensaje": "lista de productos del catálogo" },
-        { "sha": "a0b1c27", "autor": "Carla Méndez", "fecha": "2026-11-25T09:30:00-06:00", "mensaje": "estructura del catálogo" }
-      ]
-    },
-    {
-      "rama": "carla/fotos",
-      "existe": false,
-      "commits": []
-    }
+    { "rama": "carla/flujo", "existe": true, "commits": [
+      { "sha": "3c685a5", "autor": "Carla Méndez", "fecha": "2026-11-17T12:10:00-06:00", "mensaje": "flujo de pedido aprobado por Doña Lupe" },
+      { "sha": "c33e794", "autor": "Carla Méndez", "fecha": "2026-11-16T16:20:00-06:00", "mensaje": "boceto del flujo de pedido" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "luis/modelo", "existe": true, "commits": [
+      { "sha": "0319675", "autor": "Luis Ramírez", "fecha": "2026-11-18T11:45:00-06:00", "mensaje": "modelo de datos de pedidos" },
+      { "sha": "f3cec3d", "autor": "Luis Ramírez", "fecha": "2026-11-17T10:30:00-06:00", "mensaje": "modelo de datos de productos" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "luis/api-pedidos", "existe": true, "commits": [
+      { "sha": "ea463d7", "autor": "Luis Ramírez", "fecha": "2026-11-25T18:10:00-06:00", "mensaje": "valida payload de pedido (sin terminar)" },
+      { "sha": "443d5f4", "autor": "Luis Ramírez", "fecha": "2026-11-23T12:40:00-06:00", "mensaje": "agrega modelo de pedido" },
+      { "sha": "190e9bf", "autor": "Luis Ramírez", "fecha": "2026-11-21T17:30:00-06:00", "mensaje": "endpoint GET /productos" },
+      { "sha": "8cc327d", "autor": "Luis Ramírez", "fecha": "2026-11-19T10:15:00-06:00", "mensaje": "estructura inicial de la API de pedidos" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "ana/checkout", "existe": true, "commits": [
+      { "sha": "1230e73", "autor": "Ana Torres", "fecha": "2026-11-24T17:45:00-06:00", "mensaje": "ajusta estilos del header" },
+      { "sha": "8916cd3", "autor": "Ana Torres", "fecha": "2026-11-22T13:20:00-06:00", "mensaje": "suma de totales en el carrito" },
+      { "sha": "380c52d", "autor": "Ana Torres", "fecha": "2026-11-21T16:45:00-06:00", "mensaje": "pantalla de carrito" },
+      { "sha": "ea64647", "autor": "Ana Torres", "fecha": "2026-11-19T11:05:00-06:00", "mensaje": "maqueta del checkout" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "ana/pago-ui", "existe": true, "commits": [
+      { "sha": "9a54630", "autor": "Ana Torres", "fecha": "2026-11-23T16:20:00-06:00", "mensaje": "botón de pago sin conectar (espera la API de pedidos)" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "carla/catalogo", "existe": true, "commits": [
+      { "sha": "5c33faa", "autor": "Carla Méndez", "fecha": "2026-11-28T10:15:00-06:00", "mensaje": "buscador por categoría en el catálogo" },
+      { "sha": "ae0fac7", "autor": "Carla Méndez", "fecha": "2026-11-27T13:40:00-06:00", "mensaje": "precios revisados con Doña Lupe" },
+      { "sha": "e41537a", "autor": "Carla Méndez", "fecha": "2026-11-26T12:00:00-06:00", "mensaje": "agrega abarrotes básicos" },
+      { "sha": "f43b46c", "autor": "Carla Méndez", "fecha": "2026-11-25T11:20:00-06:00", "mensaje": "agrega categorías al catálogo" },
+      { "sha": "09337d4", "autor": "Carla Méndez", "fecha": "2026-11-24T13:15:00-06:00", "mensaje": "agrega tortillería" },
+      { "sha": "8beb73e", "autor": "Carla Méndez", "fecha": "2026-11-22T10:40:00-06:00", "mensaje": "agrega lácteos y huevo" },
+      { "sha": "e69db7e", "autor": "Carla Méndez", "fecha": "2026-11-20T12:00:00-06:00", "mensaje": "primeros productos del catálogo" },
+      { "sha": "3efce05", "autor": "Carla Méndez", "fecha": "2026-11-19T09:30:00-06:00", "mensaje": "estructura del catálogo" },
+      { "sha": "4eacc09", "autor": "Luis Ramírez", "fecha": "2026-11-16T09:00:00-06:00", "mensaje": "arranca el proyecto: plan, plantilla de repo inteligente y estructura" }
+    ] }
+    ,
+    { "rama": "carla/fotos", "existe": false, "commits": [] }
+    ,
+    { "rama": "luis/piloto", "existe": false, "commits": [] }
   ],
-  "prs": [
-    { "numero": 4, "titulo": "Catálogo con precios y categorías", "rama": "carla/catalogo", "estado": "open", "autor": "Carla Méndez", "creado": "2026-11-27T14:00:00-06:00" }
-  ]
+  "prs": []
 }

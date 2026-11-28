@@ -1,0 +1,17 @@
+commit e69db7e
+Autor: Carla Méndez
+Fecha: 2026-11-20T12:00:00-06:00
+
+    primeros productos del catálogo
+
+---
+ src/catalogo/productos.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/catalogo/productos.json b/src/catalogo/productos.json
+index b6f70bf..16af4f7 100644
+--- a/src/catalogo/productos.json
++++ b/src/catalogo/productos.json
+@@ -1 +1,2 @@
+ {"categorias": []}
++{"producto": "Leche 1L", "precio": 28}

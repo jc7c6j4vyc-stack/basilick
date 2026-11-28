@@ -1,0 +1,18 @@
+commit 0319675
+Autor: Luis Ramírez
+Fecha: 2026-11-18T11:45:00-06:00
+
+    modelo de datos de pedidos
+
+---
+ src/api/modelo.sql | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/api/modelo.sql b/src/api/modelo.sql
+index 425d3b2..bdc36f1 100644
+--- a/src/api/modelo.sql
++++ b/src/api/modelo.sql
+@@ -1 +1,3 @@
+ CREATE TABLE producto (id serial primary key, nombre text, precio numeric, categoria text);
++CREATE TABLE pedido (id serial primary key, cliente text, total numeric, estado text, creado timestamptz);
++CREATE TABLE pedido_item (pedido int references pedido(id), producto int references producto(id), cantidad int);

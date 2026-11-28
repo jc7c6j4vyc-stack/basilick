@@ -1,0 +1,19 @@
+commit e41537a
+Autor: Carla Méndez
+Fecha: 2026-11-26T12:00:00-06:00
+
+    agrega abarrotes básicos
+
+---
+ src/catalogo/productos.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/catalogo/productos.json b/src/catalogo/productos.json
+index 688f71e..1861a19 100644
+--- a/src/catalogo/productos.json
++++ b/src/catalogo/productos.json
+@@ -3,3 +3,4 @@
+ {"producto": "Huevo 12 pzas", "precio": 45}
+ {"producto": "Tortillas 1kg", "precio": 24}
+ {"categoria": "Abarrotes"}
++{"producto": "Frijol 1kg", "precio": 38}
