@@ -1,0 +1,72 @@
+# Basilick · el repo piensa solo.
+# En cada push (de cualquier rama: los commits de cada persona son evidencia), corre el motor de SI,
+# que revisa commits, diffs, PRs y reportes, y escribe sus conclusiones en main:
+#   estado/analisis.json  → lo lee la ventana de gerencia
+#   avisos/<persona>.md   → lo lee la SI de cada persona al abrir sesión (skill mi-trabajo)
+#
+# Requisitos en este repo: Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY.
+# No entra en bucle: ignora cambios en estado/ y avisos/, y los push hechos con GITHUB_TOKEN no disparan workflows.
+
+name: Basilick · motor de SI
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["estado/**", "avisos/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: basilick-motor
+  cancel-in-progress: true
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repo del proyecto (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Motor de Basilick
+        uses: actions/checkout@v4
+        with:
+          repository: jc7c6j4vyc-stack/basilick
+          ref: main
+          path: .basilick
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: .basilick/package-lock.json
+
+      - name: Instalar motor
+        working-directory: .basilick
+        run: npm ci --no-audit --no-fund
+
+      - name: Correr motor de SI
+        working-directory: .basilick
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx tsx motor/cli.ts --dir "$GITHUB_WORKSPACE"
+
+      - name: Guardar análisis y avisos en el repo
+        run: |
+          git config user.name "Basilick SI"
+          git config user.email "basilick-si@users.noreply.github.com"
+          git add estado avisos
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "SI: actualiza análisis y avisos (${GITHUB_SHA::7}) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
