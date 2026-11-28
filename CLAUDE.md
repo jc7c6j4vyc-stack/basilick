@@ -495,7 +495,7 @@ Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como pref
 - [ ] Todo enviado **a las 6:45 pm**.
 
 ### Borrador del párrafo de entrega
-> Cuando los avances quedan repartidos entre chats, repositorios y hojas, el equipo descubre tarde qué entrega está en riesgo y quién puede destrabarla. **Basilick** convierte el repositorio del proyecto en el lugar donde las sesiones de super intelligence del equipo se coordinan. En la demo, Mezquite Software desarrolla un sprint de pagos y facturación para Ruta Norte Logística. Luis registra su avance con `reportar`, el motor contrasta el reporte con commits, diffs y pull requests, y deja un aviso en el repositorio cuando la API de pagos queda lista. Al iniciar su siguiente sesión, Ana recibe ese aviso con `mi-trabajo` y sabe que ya puede conectar el formulario. Gerencia ve el estado y la evidencia desde el dashboard.
+> Cuando los avances quedan repartidos entre chats, repositorios y hojas, el equipo descubre tarde qué entrega está en riesgo y quién puede destrabarla. **Basilick** convierte el repositorio del proyecto en el lugar donde las sesiones de Super Intelligence del equipo se coordinan. En la demo, Mezquite Software desarrolla un sprint de pagos y facturación para Ruta Norte Logística. Luis registra su avance con `reportar`; el motor contrasta el reporte con commits, diffs y pull requests, detecta discrepancias respaldadas por evidencia —por ejemplo, un 80% reportado sin commits en 4 días— e identifica dependencias y riesgos. Al iniciar su siguiente sesión, Ana recibe el aviso con `mi-trabajo` y sabe que ya puede conectar el formulario. Gerencia consulta el estado y la evidencia desde el dashboard. Nadie llena formatos y nadie persigue a nadie.
 
 ---
 
