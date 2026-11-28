@@ -28,6 +28,7 @@
 > "Cada persona trabaja con su SI en su propia sesión; el repo es la única fuente de verdad; gerencia ve en vivo cómo va todo y quién necesita ayuda, sin preguntarle a nadie."
 
 **Cómo funciona:**
+0. **El gerente crea el repo inteligente desde la ventana:** escribe la meta, las fechas y su equipo; **la SI planea** fases (con compuerta) y tareas (con dueño y fecha); al aprobar, Basilick crea el repo en GitHub desde la plantilla, ya con el plan.
 1. **El repo es el espacio de trabajo compartido de las SI.** Guarda el plan (`proyecto.json`), lo que cada quien reporta (`reportes/`), lo que el repo concluye (`estado/analisis.json`) y los avisos para cada persona (`avisos/<persona>.md`).
 2. **Cada desarrollador trabaja con su propia SI**, que sigue un protocolo de skills:
    - `mi-trabajo` al abrir sesión: lee sus tareas y sus avisos y le dice qué hacer primero.
@@ -69,7 +70,8 @@ Las gráficas de avance las tiene cualquier Jira. **Nuestro valor es que el repo
 2. **Repo demo** (`tiendita-demo`) con datos realistas y commits reales de 3 personas en distintas ramas: un bloqueo entre personas, una incongruencia, una tarea vencida, alguien que va bien y una fase en riesgo.
 3. **Motor** funcionando: agente con herramientas y señales que produce `analisis.json` y `avisos/`. Corre desde la GitHub Action del repo demo y desde el botón "Analizar ahora" del dashboard (respaldo). El dashboard pinta el análisis.
 4. **Ciclo de coordinación completo:** la SI de Luis hace `reportar`, la Action corre el motor, aparece un aviso para Ana, la SI de Ana con `mi-trabajo` le dice que ya la desbloquearon, y el dashboard lo refleja. **Es el momento clave del video.**
-5. **Solo si sobra tiempo:** `planear`, webhook para refrescar solo, estilo y grafo visual más elaborado.
+5. **Crear el repo inteligente desde la ventana (con límite de tiempo):** "Nuevo proyecto" → la SI planea → se crea el repo desde la plantilla. Arranca **solo después de validar el motor con la API (~4:45)**; si a las **5:45** no funciona en la URL pública, se corta y en el pitch se dice "el gerente lo crea desde la plantilla". Responsable: Líder.
+6. **Solo si sobra tiempo:** skill `planear` en la sesión de SI, webhook para refrescar solo, estilo y grafo visual más elaborado.
 
 ### Hitos de tiempo (hoy)
 | Hora | Hito |
@@ -84,6 +86,37 @@ Las gráficas de avance las tiene cualquier Jira. **Nuestro valor es que el repo
 
 ### Frase para el pitch (tal cual)
 > "Empezamos con equipos de software porque es el caso de Bambú Code y el que vivimos. Pero el modelo es general: una fuente de verdad, una SI por persona que reporta sola, y evidencia contra la cual comparar. En una obra, la evidencia serían fotos del avance; en una agencia, los entregables al cliente."
+
+---
+
+## 2.1 Cómo trabaja un equipo con Basilick
+
+**Desarrollador:** casi no cambia su forma de trabajar.
+1. Abre su sesión de SI en el repo. Su SI lee el `CLAUDE.md` y corre `mi-trabajo`, por ejemplo: "Te desbloquearon el pago; además, el repo marca que tu checkout dice 80% sin commits. Empieza por aquí." Luego lo cambia a la rama de la tarea.
+2. Trabaja normal con su SI, en su rama.
+3. Al cerrar, su SI corre `reportar`: actualiza sus tareas según la evidencia, escribe el reporte, hace commit y push. Solo le pregunta "¿algún bloqueo?".
+4. No llena formatos ni tiene juntas de estatus. Si algo no cuadra, **se entera primero**, por su SI.
+
+**Líder técnico / alineador:** define las reglas en `CLAUDE.md`, aprueba PRs y decide los cambios de producto. Las SI de los demás respetan sus decisiones.
+
+**Gerente:**
+- Crea el repo inteligente desde la ventana, con un plan que propone la SI.
+- Después solo abre la ventana: estado general, quién bloquea a quién, la probabilidad de cada fase y a quién apoyar.
+- Le llegan avisos solo cuando la persona no se movió.
+
+**El repo:** en cada push corre el motor, cruza lo que se dijo contra la evidencia y deja avisos. Es el compañero que da seguimiento.
+
+**Lo vivimos hoy:**
+> "Así construimos Basilick hoy: tres personas, cada una con su SI, un solo repo como fuente de verdad. Nadie preguntó '¿cómo vas?'."
+
+### Respuestas para los jueces
+| Pregunta | Respuesta |
+|---|---|
+| ¿No es vigilancia? | La SI avisa **primero a la persona** y le da chance de corregir. Gerencia ve hechos (commits, PRs), no tiempo frente a la pantalla. El objetivo es **ayudar a quien se atoró**, no castigar. |
+| ¿Y si alguien no usa SI? | Funciona igual con su git: el motor lee commits y PRs de todos. Solo pierde el reporte automático. |
+| ¿Personas que no programan? | Hoy no. Es la visión: "cambia la evidencia, no el método" (entregables, documentos, fotos). |
+| ¿Cómo se adopta? | El gerente crea el repo desde la ventana (o copia la plantilla), carga una key e invita a su equipo. |
+| ¿Y si alguien miente en el reporte? | Es el caso de Ana: el repo lo detecta con la evidencia. |
 
 ---
 
@@ -131,7 +164,8 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
 | **2** | Repo demo `tiendita-demo` | Público; 3 personas con sus ramas; commits reales fechados; los 5 casos del §7; skills y workflow de la plantilla instalados |
 | **3** | Motor | Agente con herramientas + señales; escribe `estado/analisis.json` y `avisos/<persona>.md`; corre en la Action y desde "Analizar ahora"; el dashboard pinta incongruencias, dependencias, riesgo por fase, ayuda, avisos y "evidencia revisada" |
 | **4** | Skills `reportar` y `mi-trabajo` (mínimo) + ciclo completo | Luis reporta → Action → aviso para Ana → la SI de Ana se lo dice al abrir sesión → el dashboard cambia |
-| 5 | `planear`, webhook, grafo visual, estilo | Solo si todo lo anterior está en producción |
+| 5 | "Nuevo proyecto" en la ventana (límite: 4:45–5:45) | En la URL pública: formulario → la SI propone fases y tareas → el gerente aprueba → se crea un repo en GitHub desde la plantilla con su `proyecto.json`. Paso manual aceptado: cargar `ANTHROPIC_API_KEY` como secreto del repo nuevo. |
+| 6 | Skill `planear`, webhook, grafo visual, estilo | Solo si todo lo anterior está en producción |
 
 **Fuera de alcance hoy:** autenticación, base de datos, notificaciones fuera del repo (correo/Slack), edición desde el dashboard, varios proyectos, gráficas de relleno.
 
@@ -170,6 +204,12 @@ Alineado con las prioridades del §2. **La columna "Prio" manda.**
  SI de Ana ──mi-trabajo──▶ lee avisos/ana.md     Dashboard (Vercel) lee estado/
  "Ya te desbloquearon: arranca con el pago"      + botón "Analizar ahora" (mismo motor)
 ```
+
+### "Nuevo proyecto" (crear el repo inteligente desde la ventana)
+1. `app/nuevo/page.tsx`: formulario con nombre, meta, fecha de inicio y de entrega, y personas (nombre, usuario de GitHub, rol).
+2. `app/api/planear/route.ts`: la SI (`claude-opus-5-5`, salida JSON con el esquema de `proyecto.json`) propone fases con compuerta y tareas con dueño y fecha. El gerente lo ve y lo ajusta antes de aprobar.
+3. `app/api/crear-repo/route.ts`: crea el repo con la API de GitHub "crear desde plantilla" (`POST /repos/{owner}/{plantilla}/generate`), sube el `proyecto.json` aprobado y devuelve el enlace junto con los pasos siguientes (cargar el secreto, invitar al equipo).
+4. Requiere un repo plantilla en GitHub (`basilick-plantilla`, marcado como *template*, con el contenido de `plantilla/`) y `GITHUB_TOKEN_CREAR` en Vercel (fine-grained con permiso de Administration y Contents de escritura sobre la cuenta). **Nunca** en el repo.
 
 ### Notas para implementar
 - **Motor (`motor/`):**
@@ -497,7 +537,7 @@ Ramas: `lider/<tema>`, `a/<tema>` y `b/<tema>` (o el usuario de GitHub como pref
 
 ### Guion del video (≤ 2:00)
 1. **0:00–0:15 · Problema:** "Nadie sabe cómo va un proyecto hasta que ya se atrasó, y alguien termina persiguiendo a todos."
-2. **0:15–0:30 · Qué es:** "Basilick es un repositorio inteligente: cada desarrollador trabaja con su SI, y las SI se coordinan a través del repo." (diagrama)
+2. **0:15–0:30 · Qué es y cómo se crea:** "Basilick es un repositorio inteligente: cada desarrollador trabaja con su SI, y las SI se coordinan a través del repo." El gerente pulsa "Nuevo proyecto", la SI propone fases y tareas, y se crea el repo. Si se cortó, se muestra el diagrama.
 3. **0:30–1:05 · El repo piensa:** ventana en la URL pública. El repo ya detectó que Ana reporta 80% sin commits en 4 días, que Luis bloquea a dos personas y que la fase 2 no llega. Se muestra la "evidencia revisada": la SI leyó estos commits y estos diffs.
 4. **1:05–1:45 · Coordinación entre SI (momento clave):**
    - Luis cierra sesión y su SI hace `reportar`, con push.
@@ -555,3 +595,5 @@ Solo `sinaloa10` agrega entradas (o una SI por instrucción explícita suya). Fo
   - ❌ Hoy no: burn-up, `basilick init`, GitHub App, self-hosted (Forgejo, Ollama, Postgres), multiproyecto. Quedan como visión para después del hackathon; como mucho, un párrafo en el README.
   - 🟡 Competencia y precios: opcional, un párrafo en el README si sobra tiempo.
   - La propuesta se mueve a `propuestas/omar-producto.md`.
+- 16:05 — **El gerente crea el repo inteligente desde la ventana ("Nuevo proyecto"): la SI planea fases y tareas y se crea el repo desde la plantilla.** Límite de tiempo: arranca tras validar el motor (~4:45), y si a las 5:45 no funciona en la URL pública, se corta. Lo hace el Líder. — Cubre el pilar "planear" del reto y completa la historia: el gerente planea con la SI, las SI del equipo trabajan y reportan, el repo da seguimiento.
+- 16:05 — Se agrega el §2.1 "Cómo trabaja un equipo con Basilick" (roles y respuestas para los jueces). README y video deben decir lo mismo.
