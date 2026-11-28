@@ -16,7 +16,9 @@ export default async function Home() {
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-8">
       <header className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Basilick · SI for Teams</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+            Basilick · SI for Teams · <a href="/nuevo" className="underline">Nuevo proyecto</a>
+          </p>
           <h1 className="text-2xl font-bold md:text-3xl">{datos.proyecto.proyecto.nombre}</h1>
           <p className="text-slate-600">
             {datos.proyecto.proyecto.agencia} · entrega {datos.proyecto.proyecto.fecha_entrega}
