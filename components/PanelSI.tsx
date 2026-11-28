@@ -185,8 +185,11 @@ export default function PanelSI({
           </div>
         ) : (
           !cargando && (
-            <div className="mt-6 rounded-xl border border-dashed border-bk-border p-4 text-bk-muted">
-              El repo todavía no tiene análisis. Se genera solo con el siguiente push a <code className="font-mono text-zinc-300">main</code> (GitHub Action del repo inteligente).
+            <div className="mt-8 rounded-xl border border-dashed border-bk-border bg-bk-surface/40 px-6 py-10 text-center">
+              <p className="text-sm leading-relaxed text-zinc-300">
+                El repo todavía no tiene análisis; se genera solo con el siguiente push a{" "}
+                <code className="font-mono text-zinc-100">main</code>
+              </p>
             </div>
           )
         )}
