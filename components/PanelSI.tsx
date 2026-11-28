@@ -204,15 +204,21 @@ export default function PanelSI({
 
       {analisis && (
         <div className="space-y-4">
-          <TarjetasSI a={analisis} nombres={nombres} />
+          <TarjetasSI a={analisis} nombres={nombres} senales={senales} />
           <EvidenciaRevisada items={analisis.evidencia_revisada} rondas={analisis.rondas} />
         </div>
       )}
 
-      <div>
-        <h3 className="mb-2 text-sm font-semibold text-bk-muted">Señales calculadas sin SI (siempre visibles)</h3>
-        <SenalesResumen s={senales} nombres={nombres} />
-      </div>
+      {/* Con análisis de la SI, el respaldo queda cerrado; sin análisis se muestra abierto. */}
+      <details open={!analisis} className="group rounded-xl border border-bk-border bg-bk-surface/50 p-4">
+        <summary className="cursor-pointer select-none text-sm font-medium text-bk-muted hover:text-zinc-200">
+          Señales sin SI (respaldo)
+          <span className="ml-2 text-xs font-normal">calculadas directo del repo, sin la SI</span>
+        </summary>
+        <div className="mt-4">
+          <SenalesResumen s={senales} nombres={nombres} />
+        </div>
+      </details>
     </div>
   );
 }
