@@ -14,25 +14,6 @@ export default function Metricas({ datos, senales, nombres }: { datos: DatosProy
     <section className="space-y-4">
       <h2 className="text-lg font-semibold">Métricas</h2>
 
-      <div className="grid gap-3 md:grid-cols-3">
-        {senales.fases.map((f) => (
-          <div key={f.fase} className="rounded-xl border border-bk-border bg-bk-surface p-3">
-            <p className="text-sm font-semibold">
-              {f.nombre} <span className="text-bk-muted">({f.fase})</span>
-            </p>
-            <div className="mt-2 h-2 rounded bg-bk-border">
-              <div className={`h-2 rounded ${f.en_riesgo ? "bg-bk-warn" : "bg-bk-ok"}`} style={{ width: `${f.avance_promedio}%` }} />
-            </div>
-            <p className="mt-1 text-xs text-zinc-300">
-              {f.avance_promedio}% · límite {f.fecha_limite}
-              {f.probabilidad_a_tiempo != null && ` · ${Math.round(f.probabilidad_a_tiempo * 100)}% a tiempo`}
-              {f.p50 && ` · P50 ${f.p50}`}
-              {f.p85 && ` · P85 ${f.p85}`}
-            </p>
-          </div>
-        ))}
-      </div>
-
       <div className="overflow-x-auto rounded-xl border border-bk-border bg-bk-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-bk-surface-2 text-xs text-bk-muted">

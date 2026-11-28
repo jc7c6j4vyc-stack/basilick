@@ -7,6 +7,7 @@ import type { Senales } from "@/lib/senales";
 import TarjetasSI from "./TarjetasSI";
 import SenalesResumen from "./SenalesResumen";
 import EvidenciaRevisada from "./EvidenciaRevisada";
+import FasesRadial from "./FasesRadial";
 import { AlertOctagon, AlertTriangle, CheckCircle2, RefreshCw, Sparkles, UserX, GitCompareArrows, type LucideIcon } from "lucide-react";
 import { BorderBeam } from "./ui/border-beam";
 import { AnimatedShinyText } from "./ui/animated-shiny-text";
@@ -198,6 +199,8 @@ export default function PanelSI({
         <Kpi etiqueta="Personas bloqueadas" valor={kpis.personasBloqueadas} icono={UserX} />
         <Kpi etiqueta="Incongruencias" valor={kpis.incongruencias} icono={GitCompareArrows} />
       </div>
+
+      <FasesRadial senales={senales} analisis={analisis} />
 
       {analisis && (
         <div className="space-y-4">

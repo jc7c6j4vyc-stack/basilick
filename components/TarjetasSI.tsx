@@ -32,25 +32,6 @@ export default function TarjetasSI({ a, nombres }: { a: AnalisisSI; nombres: Rec
           </div>
         ))}
       </Tarjeta>
-      <Tarjeta titulo="Riesgo por fase" tono="ambar">
-        {a.riesgo_fases.length === 0 && <Vacio />}
-        {a.riesgo_fases.map((r, k) => (
-          <div key={k}>
-            <p className="font-semibold">
-              {r.fase}: límite {r.fecha_limite}
-              {r.probabilidad_a_tiempo != null && r.probabilidad_a_tiempo >= 0 && (
-                <span className="ml-2 rounded bg-zinc-700 px-2 py-0.5 font-mono text-xs text-white">
-                  {Math.round(r.probabilidad_a_tiempo * 100)}% a tiempo
-                </span>
-              )}
-            </p>
-            <p className="text-zinc-300">
-              P50 {r.p50 ?? r.proyeccion} · P85 {r.p85 ?? "—"}
-            </p>
-            <p>{r.por_que}</p>
-          </div>
-        ))}
-      </Tarjeta>
       <Tarjeta titulo="Necesitan ayuda" tono="azul">
         {a.necesitan_ayuda.length === 0 && <Vacio />}
         {a.necesitan_ayuda.map((h, k) => (
