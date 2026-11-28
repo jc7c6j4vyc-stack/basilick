@@ -7,6 +7,7 @@ import type { Senales } from "@/lib/senales";
 import TarjetasSI from "./TarjetasSI";
 import SenalesResumen from "./SenalesResumen";
 import EvidenciaRevisada from "./EvidenciaRevisada";
+import FasesRadial from "./FasesRadial";
 import { AlertOctagon, AlertTriangle, CheckCircle2, RefreshCw, Sparkles, UserX, GitCompareArrows, type LucideIcon } from "lucide-react";
 import { BorderBeam } from "./ui/border-beam";
 import { AnimatedShinyText } from "./ui/animated-shiny-text";
@@ -237,17 +238,24 @@ export default function PanelSI({
         </div>
       </div>
 
+      <FasesRadial senales={senales} analisis={analisis} />
+
       {analisis && (
         <div className="space-y-4">
-          <TarjetasSI a={analisis} nombres={nombres} />
+          <TarjetasSI a={analisis} nombres={nombres} senales={senales} />
           <EvidenciaRevisada items={analisis.evidencia_revisada} rondas={analisis.rondas} />
         </div>
       )}
 
-      <div>
-        <h3 className="mb-3 font-display text-sm font-medium tracking-wide text-bk-muted">Señales calculadas sin SI (siempre visibles)</h3>
-        <SenalesResumen s={senales} nombres={nombres} />
-      </div>
+      <details open={!analisis} className="group glass rounded-2xl p-5">
+        <summary className="cursor-pointer select-none font-display text-sm font-medium tracking-wide text-bk-muted hover:text-zinc-200">
+          Señales sin SI (respaldo)
+          <span className="ml-2 font-sans text-xs font-normal">calculadas directo del repo, sin la SI</span>
+        </summary>
+        <div className="mt-4">
+          <SenalesResumen s={senales} nombres={nombres} />
+        </div>
+      </details>
     </div>
   );
 }
