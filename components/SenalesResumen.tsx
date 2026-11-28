@@ -11,15 +11,15 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Tarjeta titulo="Reporte vs evidencia (señal)" tono="rojo">
-        {incong.length === 0 && <p className="text-slate-500">Sin incongruencias detectadas.</p>}
+        {incong.length === 0 && <p className="text-bk-muted">Sin incongruencias detectadas.</p>}
         {incong.map((t) => (
           <p key={t.tarea}>
-            <b>{n(t.dueno)}</b> · {t.titulo}: {t.incongruencia} <span className="text-slate-500">(rama {t.rama})</span>
+            <b>{n(t.dueno)}</b> · {t.titulo}: {t.incongruencia} <span className="text-bk-muted">(rama {t.rama})</span>
           </p>
         ))}
       </Tarjeta>
       <Tarjeta titulo="Bloqueos (señal)" tono="ambar">
-        {s.bloqueos.length === 0 && <p className="text-slate-500">Nadie bloquea a nadie.</p>}
+        {s.bloqueos.length === 0 && <p className="text-bk-muted">Nadie bloquea a nadie.</p>}
         {s.bloqueos.map((b) => (
           <p key={b.bloquea}>
             <b>{n(b.bloquea)}</b> bloquea a {b.a.length} {b.a.length === 1 ? "persona" : "personas"} ({b.a.map(n).join(", ")}) con{" "}
@@ -28,7 +28,7 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
         ))}
       </Tarjeta>
       <Tarjeta titulo="Tareas vencidas (señal)" tono="ambar">
-        {vencidas.length === 0 && <p className="text-slate-500">Sin tareas vencidas.</p>}
+        {vencidas.length === 0 && <p className="text-bk-muted">Sin tareas vencidas.</p>}
         {vencidas.map((t) => (
           <p key={t.tarea}>
             <b>{t.titulo}</b> ({n(t.dueno)}) venció el {t.fecha_limite} y sigue {t.estado.replace("_", " ")}.
@@ -36,24 +36,24 @@ export default function SenalesResumen({ s, nombres }: { s: Senales; nombres: Re
         ))}
       </Tarjeta>
       <Tarjeta titulo="Probabilidad de llegar a tiempo por fase (señal)" tono="ambar">
-        {fases.length === 0 && <p className="text-slate-500">Sin historial suficiente para proyectar.</p>}
+        {fases.length === 0 && <p className="text-bk-muted">Sin historial suficiente para proyectar.</p>}
         {fases.map((f) => (
           <div key={f.fase}>
             <p>
               <b>
                 {f.nombre} ({f.fase})
               </b>
-              : <span className="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">{Math.round((f.probabilidad_a_tiempo ?? 0) * 100)}% a tiempo</span>
+              : <span className="rounded bg-zinc-700 px-2 py-0.5 font-mono text-xs font-semibold text-white">{Math.round((f.probabilidad_a_tiempo ?? 0) * 100)}% a tiempo</span>
             </p>
-            <p className="text-slate-600">
+            <p className="text-zinc-300">
               Límite {f.fecha_limite} · P50 {f.p50 ?? "—"} · P85 {f.p85 ?? "—"}
             </p>
-            {f.advertencia_prediccion && <p className="text-xs text-amber-700">{f.advertencia_prediccion}</p>}
+            {f.advertencia_prediccion && <p className="text-xs text-amber-400">{f.advertencia_prediccion}</p>}
           </div>
         ))}
       </Tarjeta>
       <Tarjeta titulo="Va bien (señal)" tono="verde">
-        {bien.length === 0 && <p className="text-slate-500">Nadie con señales limpias todavía.</p>}
+        {bien.length === 0 && <p className="text-bk-muted">Nadie con señales limpias todavía.</p>}
         {bien.map((p) => (
           <p key={p.persona}>
             <b>{p.nombre}</b>: commits recientes (hace {p.dias_sin_commit} d), sin incongruencias ni vencimientos.
